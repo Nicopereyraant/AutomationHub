@@ -3,9 +3,8 @@
 Cheatsheet interactiva en español para aprender n8n practicando.
 
 - Biblioteca de 53 nodos con búsqueda por nombre, descripción y operaciones, categorías, favoritos y estado de aprendizaje.
-- Laboratorio guiado: editá un array de items, normalizá campos e inspeccioná las dos ramas de IF con un umbral configurable.
+- Laboratorio visual: editá leads, elegí la comparación de IF, observá el antes y después de Edit Fields y seguí las ramas true y false en vivo. El panel técnico incluye JSON editable y configuración de n8n.
 - Diez desafíos con explicaciones, enlaces a la documentación y reintentos.
-- Ruta de seis etapas con proyectos y 18 objetivos de autoevaluación.
 - Nueve ejemplos de flujos básicos y necesidades de negocio, con iconos SVG, configuración, entradas y salidas ilustrativas, ejercicios y guías descargables en Markdown.
 - Reporte mensual con escenarios interactivos: buscar/crear año y mes, reutilizar/copiar el reporte desde una plantilla, fijar IDs, consultar BigQuery o SQL, anexar y conciliar antes del email.
 - Patrón de paginación con subworkflows y estimador de lotes por bytes y tiempo del padre.
@@ -28,7 +27,7 @@ Los iconos de los nodos usados en los ejemplos se incorporan como SVG en el HTML
 
 Las fuentes de Google son opcionales: si no cargan, se usan las fuentes del sistema.
 
-Favoritos, nodos aprendidos, desafíos resueltos y objetivos se guardan en `localStorage` bajo `automationhub.n8n.learning.v1`. Son locales a cada navegador y origen. Si el almacenamiento está bloqueado, se informa y la sesión sigue funcionando en memoria. “Borrar progreso” solicita confirmación y elimina el progreso de esta herramienta.
+Favoritos, nodos aprendidos y desafíos resueltos se guardan en `localStorage` bajo `automationhub.n8n.learning.v1`. Son locales a cada navegador y origen. Si el almacenamiento está bloqueado, se informa y la sesión sigue funcionando en memoria. “Borrar progreso” solicita confirmación y elimina el progreso de esta herramienta.
 
 ## Verificar cambios
 
@@ -42,11 +41,11 @@ npm test
 
 Si ya tenés Chromium instalado, podés usar `CHROMIUM_PATH=/ruta/a/chromium npm test`.
 
-La prueba levanta un servidor temporal y verifica catálogo, búsqueda, filtros, teclado y modal, persistencia, validación y ramas del laboratorio, los diez desafíos, ruta de estudio, borrado con confirmación, almacenamiento bloqueado o corrupto, los nueve casos de negocio y sus descargas, los escenarios de creación/reutilización y conciliación mensual, contratos pequeños de subworkflows, estimación de payload/tiempo, unicidad de IDs SVG y las cinco vistas a 320, 375, 768 y 1440 píxeles.
+La prueba levanta un servidor temporal y verifica catálogo, búsqueda, filtros, teclado y modal, persistencia, validación y ramas del laboratorio, los diez desafíos, borrado con confirmación, almacenamiento bloqueado o corrupto, los nueve casos de negocio y sus descargas, los escenarios de creación/reutilización y conciliación mensual, contratos pequeños de subworkflows, estimación de payload/tiempo, unicidad de IDs SVG y las cuatro vistas a 320, 375, 768 y 1440 píxeles.
 
 ## Contenido
 
-El catálogo original se conserva con correcciones puntuales en Manual Trigger, Code, Respond to Webhook y Read/Write Files. No es una auditoría exhaustiva de cada integración. Las operaciones disponibles dependen de la versión del nodo y del servicio; los ejercicios y la ruta incluyen enlaces a la documentación oficial para continuar practicando en n8n.
+El catálogo original se conserva con correcciones puntuales en Manual Trigger, Code, Respond to Webhook y Read/Write Files. No es una auditoría exhaustiva de cada integración. Las operaciones disponibles dependen de la versión del nodo y del servicio; los ejercicios y los ejemplos incluyen enlaces a la documentación oficial para continuar practicando en n8n.
 
 ## Criterios de los ejemplos con volumen
 

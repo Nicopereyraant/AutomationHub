@@ -102,7 +102,7 @@ management and policies by vote, contract, or otherwise. Control can be direct o
     <meta name="theme-color" content="#101216" />
     <meta
       name="description"
-      content="Tu espacio para aprender n8n practicando: biblioteca de nodos, ejemplos de negocio, laboratorio de datos, desafíos y una ruta de estudio personal."
+      content="Tu espacio para aprender n8n practicando: biblioteca de nodos, ejemplos de negocio, laboratorio de datos, desafíos y ejemplos de flujos."
     />
     <title>n8n Lab · AutomationHub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -410,7 +410,7 @@ management and policies by vote, contract, or otherwise. Control can be direct o
       }
       .stats {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         border: 1px solid var(--border);
         border-radius: 12px;
         background: var(--surface);
@@ -434,9 +434,6 @@ management and policies by vote, contract, or otherwise. Control can be direct o
         color: var(--muted);
         font-size: 11px;
         line-height: 1.5;
-      }
-      .stat.accent strong {
-        color: var(--green);
       }
       .view-nav {
         display: flex;
@@ -681,62 +678,270 @@ management and policies by vote, contract, or otherwise. Control can be direct o
       .notice a {
         color: var(--muted);
       }
-      .lab-grid {
+      .lab-flow {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 18px;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(
+            0,
+            1fr
+          );
+        align-items: center;
+        gap: 14px;
+        padding: 19px;
+        margin-bottom: 18px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background:
+          radial-gradient(circle, #353941 1px, transparent 1px) 0 0 / 16px 16px,
+          #14161b;
       }
-      .lab-grid label {
-        display: block;
-        font-size: 12px;
-        color: var(--muted);
-        margin-bottom: 7px;
-      }
-      .lab-grid textarea {
-        width: 100%;
-        resize: vertical;
-        min-height: 252px;
-        padding: 15px;
-        font: 12px/1.9 var(--mono);
-        tab-size: 2;
-      }
-      .examples {
-        display: flex;
-        gap: 6px;
-        margin-bottom: 15px;
-        flex-wrap: wrap;
-      }
-      .lab-controls {
+      .lab-node {
+        min-width: 0;
         display: flex;
         align-items: center;
-        gap: 15px;
-        margin: 15px 0;
+        gap: 12px;
+        text-align: left;
+        padding: 14px;
       }
-      .lab-controls input {
-        width: 80px;
-        padding: 8px 10px;
-      }
-      .pipeline {
-        display: flex;
-        gap: 8px;
-        margin: 20px 0;
-      }
-      .pipeline button {
-        flex: 1;
-        min-width: 0;
-        font-size: 11px;
-        padding: 14px 5px;
-      }
-      .pipeline button[aria-current="step"] {
+      .lab-node[aria-current="step"],
+      .lab-node[aria-current="step"]:hover {
         border-color: var(--accent);
-        background: #342824;
-        color: var(--accent);
+        background: #332420;
+      }
+      .lab-node strong,
+      .lab-node small {
+        display: block;
+      }
+      .lab-node small {
+        margin-top: 3px;
+        font: 11px/1.5 var(--mono);
+      }
+      .lab-node-icon {
+        display: grid;
+        flex-shrink: 0;
+        place-items: center;
+        height: 42px;
+        width: 42px;
+        border-radius: 8px;
+        background: #101216;
+      }
+      .lab-wire {
+        color: var(--muted);
+        text-align: center;
+      }
+      .lab-grid,
+      .lab-technical-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        align-items: start;
+        gap: 18px;
+      }
+      .lab-editor,
+      .lab-inspector {
+        min-width: 0;
+      }
+      .lab-editor h3,
+      .lab-inspector h3 {
+        margin-bottom: 10px;
+      }
+      .lab-samples {
+        margin: 12px 0;
+      }
+      .lab-leads {
+        max-height: 420px;
+        overflow: auto;
+        margin-bottom: 12px;
+      }
+      .lab-lead {
+        display: grid;
+        grid-template-columns:
+          minmax(0, 1fr) minmax(0, 1.55fr) minmax(54px, 0.6fr)
+          auto;
+        align-items: end;
+        gap: 8px;
+        min-width: 0;
+        margin: 0 0 9px;
+        padding: 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+      .lab-lead legend {
+        padding: 0 4px;
+        color: var(--muted);
+        font: 10px var(--mono);
+      }
+      .lab-lead label,
+      .lab-rule label,
+      .lab-technical label,
+      .lab-code-label {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .lab-lead input,
+      .lab-rule input,
+      .lab-rule select,
+      .lab-technical textarea {
+        width: 100%;
+        min-width: 0;
+        padding: 7px 8px;
+        margin-top: 4px;
+      }
+      .lab-lead input {
+        font-size: 12px;
+      }
+      .lab-lead button {
+        width: 32px;
+        padding-inline: 0;
+        line-height: 1.6;
+      }
+      .lab-rule {
+        margin-top: 18px;
+        padding-top: 15px;
+        border-top: 1px solid var(--border);
+      }
+      .lab-rule > div {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(64px, 0.42fr);
+        gap: 9px;
       }
       .lab-help {
-        font-size: 13px;
+        margin-bottom: 14px;
         color: var(--muted);
-        margin-bottom: 18px;
-        min-height: 64px;
+        font-size: 13px;
+      }
+      .lab-rule-hint {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .lab-branches {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .lab-branch {
+        --branch-color: var(--green);
+        min-width: 0;
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--branch-color);
+        border-radius: 8px;
+        padding: 12px;
+      }
+      .lab-branch.is-false {
+        --branch-color: #b7c1d3;
+      }
+      .lab-branch h4 {
+        color: var(--branch-color);
+        font: 12px/1.5 var(--mono);
+        margin: 0 0 10px;
+      }
+      .lab-output-list {
+        list-style: none;
+        max-height: 410px;
+        overflow: auto;
+        margin: 0;
+        padding: 0;
+      }
+      .lab-output-list li {
+        display: grid;
+        gap: 5px;
+        padding: 8px 9px;
+        margin-bottom: 7px;
+        border-radius: 7px;
+        background: var(--bg);
+        overflow-wrap: anywhere;
+      }
+      .lab-output-list li:last-child {
+        margin-bottom: 0;
+      }
+      .lab-output-list strong {
+        font-size: 13px;
+      }
+      .lab-value {
+        font: 11px/1.55 var(--mono);
+        color: var(--muted);
+        white-space: pre-wrap;
+      }
+      .lab-value-changed {
+        color: var(--green);
+      }
+      .lab-decision {
+        font: 11px/1.55 var(--mono);
+        color: var(--branch-color);
+      }
+      .lab-empty,
+      .lab-caption {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .lab-technical {
+        margin-top: 18px;
+      }
+      .lab-technical summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .lab-technical-grid {
+        margin-top: 15px;
+      }
+      .lab-technical textarea {
+        min-height: 200px;
+        resize: vertical;
+        font: 12px/1.5 var(--mono);
+      }
+      .lab-technical .code-box {
+        margin-top: 4px;
+        min-height: 200px;
+      }
+      .lab-technical #inputHint {
+        margin: 4px 0 10px;
+        font-size: 12px;
+      }
+      .lab-caption {
+        margin-top: 12px;
+      }
+      @media (max-width: 850px) {
+        .lab-grid,
+        .lab-technical-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 600px) {
+        .lab-flow {
+          gap: 7px;
+          padding: 10px;
+        }
+        .lab-node {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 7px;
+          padding: 8px;
+          font-size: 12px;
+        }
+        .lab-node-icon {
+          width: 31px;
+          height: 31px;
+        }
+        .lab-node .actual-node-icon {
+          width: 21px;
+          height: 21px;
+        }
+        .lab-node small {
+          font-size: 9px;
+        }
+        .lab-leads {
+          max-height: 490px;
+        }
+        .lab-lead {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+        }
+        .lab-lead label:nth-of-type(2) {
+          grid-row: 2;
+          grid-column: 1 / -1;
+        }
+        .lab-branch {
+          padding: 8px;
+        }
       }
       .code-box {
         background: #101216;
@@ -858,56 +1063,11 @@ management and policies by vote, contract, or otherwise. Control can be direct o
       .question-map button.done {
         color: var(--green);
       }
-      .road-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-      }
-      .road-card {
-        padding: 23px;
-      }
-      .road-card h3 {
-        margin: 8px 0;
-      }
-      .road-card p {
-        font-size: 12px;
-        color: var(--muted);
-        margin: 8px 0 17px;
-      }
-      .road-check {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        margin: 13px 0;
-        font-size: 12px;
-        color: var(--muted);
-        cursor: pointer;
-      }
-      .road-check input {
-        accent-color: var(--green);
-        width: 15px;
-        height: 15px;
-        flex-shrink: 0;
-        margin: 3px 0 0;
-      }
-      .road-check:has(input:checked) {
-        color: var(--green);
-      }
       .road-links {
         display: flex;
         gap: 8px;
         flex-wrap: wrap;
         margin-top: 18px;
-      }
-      .road-links button {
-        font-size: 10px;
-        padding: 5px 9px;
-      }
-      .road-meta {
-        font: 10px var(--mono);
-        color: var(--accent);
-        display: flex;
-        justify-content: space-between;
       }
       .footer {
         display: flex;
@@ -1099,9 +1259,6 @@ management and policies by vote, contract, or otherwise. Control can be direct o
         .question-map {
           margin-top: 12px;
         }
-        .road-grid {
-          grid-template-columns: 1fr;
-        }
       }
       @media (max-width: 600px) {
         .shell {
@@ -1140,17 +1297,19 @@ management and policies by vote, contract, or otherwise. Control can be direct o
           font-size: 10px;
         }
         .stats {
-          grid-template-columns: 1fr 1fr;
           margin-bottom: 17px;
         }
         .stat {
-          padding: 13px 16px;
+          display: block;
+          padding: 12px 8px;
+          text-align: center;
         }
-        .stat:nth-child(2) {
-          border-right: 0;
+        .stat strong,
+        .stat span {
+          display: block;
         }
-        .stat:nth-child(-n + 2) {
-          border-bottom: 1px solid var(--border);
+        .stat span {
+          margin-top: 5px;
         }
         .view-nav {
           gap: 22px;
@@ -1186,8 +1345,7 @@ management and policies by vote, contract, or otherwise. Control can be direct o
           padding: 6px 10px;
           font-size: 10px;
         }
-        .grid,
-        .lab-grid {
+        .grid {
           grid-template-columns: 1fr;
         }
         .card-open {
@@ -1205,12 +1363,6 @@ management and policies by vote, contract, or otherwise. Control can be direct o
         .footer {
           flex-wrap: wrap;
           gap: 12px;
-        }
-        .pipeline {
-          gap: 5px;
-        }
-        .pipeline button {
-          font-size: 10px;
         }
         .modal-header,
         .modal-body {
@@ -1816,7 +1968,9 @@ management and policies by vote, contract, or otherwise. Control can be direct o
           <div class="actions">
             <button class="primary" data-view="lab">
               Abrir el laboratorio <span aria-hidden="true">→</span></button
-            ><button class="ghost" data-view="roadmap">Seguir mi ruta →</button>
+            ><button class="ghost" data-view="examples">
+              Explorar ejemplos →
+            </button>
           </div>
         </div>
         <div class="flow-preview">
@@ -1850,10 +2004,6 @@ management and policies by vote, contract, or otherwise. Control can be direct o
           <strong id="quizCount">0/10</strong
           ><span>desafíos<br />resueltos</span>
         </div>
-        <div class="stat accent">
-          <strong id="roadCount">0%</strong
-          ><span>de tu ruta<br />completada</span>
-        </div>
       </div>
       <nav class="view-nav" aria-label="Espacios de aprendizaje">
         <button class="view-tab" data-view="library" aria-current="page">
@@ -1862,9 +2012,8 @@ management and policies by vote, contract, or otherwise. Control can be direct o
         ><button class="view-tab" data-view="lab">02 Laboratorio</button
         ><button class="view-tab" data-view="quiz">
           03 Desafíos <span class="nav-count">10</span></button
-        ><button class="view-tab" data-view="roadmap">04 Mi ruta</button>
-        <button class="view-tab" data-view="examples">
-          05 Ejemplos <span class="nav-count" id="examplesNavCount">9</span>
+        ><button class="view-tab" data-view="examples">
+          04 Ejemplos <span class="nav-count" id="examplesNavCount">9</span>
         </button>
       </nav>
       <main id="main" tabindex="-1">
@@ -1933,106 +2082,148 @@ management and policies by vote, contract, or otherwise. Control can be direct o
         <section id="view-lab" aria-labelledby="labTitle" hidden>
           <div class="section-head">
             <div>
-              <span class="section-kicker">APRENDÉ VIENDO LOS DATOS</span>
-              <h2 id="labTitle" tabindex="-1">Tu primer flujo de leads.</h2>
+              <h2 id="labTitle" tabindex="-1">Probá un flujo de leads</h2>
               <p>
-                Cambiá el JSON y el puntaje mínimo. Después recorré cada paso.
+                Editá los leads y la regla del IF. Elegí un paso para ver qué le
+                pasa a cada item.
               </p>
             </div>
-            <span class="tag">PRÁCTICA GUIADA</span>
           </div>
-          <div class="notice">
-            Simulación didáctica en tu navegador. Reproduce este ejemplo de
-            transformación y filtrado; no ejecuta n8n ni llama a servicios
-            externos.
+          <div
+            class="lab-flow"
+            role="group"
+            aria-label="Pasos del flujo de leads"
+          >
+            <button
+              class="lab-node"
+              data-step="0"
+              data-lab-icon="Manual Trigger"
+            >
+              <span class="lab-node-icon" aria-hidden="true"></span>
+              <span
+                ><strong>Entrada</strong><small id="labInputCount"></small
+              ></span>
+            </button>
+            <span class="lab-wire" aria-hidden="true">→</span>
+            <button
+              class="lab-node"
+              data-step="1"
+              data-lab-icon="Set / Edit Fields"
+            >
+              <span class="lab-node-icon" aria-hidden="true"></span>
+              <span
+                ><strong>Edit Fields</strong><small id="labEditCount"></small
+              ></span>
+            </button>
+            <span class="lab-wire" aria-hidden="true">→</span>
+            <button
+              class="lab-node"
+              data-step="2"
+              data-lab-icon="IF"
+              aria-current="step"
+            >
+              <span class="lab-node-icon" aria-hidden="true"></span>
+              <span><strong>IF</strong><small id="labIfCount"></small></span>
+            </button>
+          </div>
+          <div class="lab-grid">
+            <div class="panel lab-editor">
+              <h3>Datos y regla</h3>
+              <div
+                class="lab-samples actions"
+                role="group"
+                aria-label="Datos de ejemplo"
+              >
+                <button class="small" data-sample="normal">3 leads</button>
+                <button class="small" data-sample="missing">
+                  Datos incompletos
+                </button>
+                <button class="small" data-sample="empty">Sin items</button>
+              </div>
+              <div id="labLeads" class="lab-leads"></div>
+              <div class="actions">
+                <button class="small" id="addLead">+ Agregar lead</button>
+                <button class="small ghost" id="resetLab">Restablecer</button>
+              </div>
+              <div class="lab-rule" role="group" aria-label="Regla de IF">
+                <label for="labOperator">Regla para el puntaje</label>
+                <div>
+                  <select id="labOperator">
+                    <option value="gte">Mayor o igual (≥)</option>
+                    <option value="gt">Mayor que (&gt;)</option>
+                  </select>
+                  <label class="sr-only" for="threshold">Puntaje mínimo</label>
+                  <input
+                    id="threshold"
+                    type="number"
+                    value="70"
+                    min="0"
+                    max="100"
+                    step="1"
+                    aria-describedby="labError"
+                  />
+                </div>
+                <p class="lab-rule-hint">
+                  Probá las dos reglas con un lead cuyo puntaje sea igual al
+                  mínimo.
+                </p>
+                <p id="labError" class="error" role="alert" hidden></p>
+              </div>
+            </div>
+            <div class="panel lab-inspector">
+              <h3 id="labStepTitle">Decisión del IF</h3>
+              <p id="labHelp" class="lab-help"></p>
+              <p id="labStatus" class="sr-only" role="status"></p>
+              <div id="labVisual"></div>
+            </div>
+          </div>
+          <details class="panel lab-technical" id="labTechnical">
+            <summary>Ver JSON y configuración de n8n</summary>
+            <div class="lab-technical-grid">
+              <div>
+                <label for="labInput">Entrada en formato n8n</label>
+                <textarea
+                  id="labInput"
+                  spellcheck="false"
+                  aria-describedby="inputHint labJsonError"
+                ></textarea>
+                <p class="muted" id="inputHint">
+                  Hasta 100 items. Cada item contiene un objeto
+                  <code>json</code>.
+                </p>
+                <button id="runLab" class="small">Aplicar JSON</button>
+                <p id="labJsonError" class="error" role="alert" hidden></p>
+              </div>
+              <div>
+                <p class="lab-code-label">Salida del paso seleccionado</p>
+                <div class="code-box">
+                  <pre
+                    id="labOutput"
+                    aria-label="Resultado de la simulación"
+                  ></pre>
+                </div>
+                <div class="expression">
+                  <code id="labExpression"></code>
+                  <button
+                    class="small"
+                    id="copyExpression"
+                    aria-label="Copiar configuración del paso"
+                  >
+                    Copiar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </details>
+          <p class="lab-caption">
+            Simulación en el navegador con datos de ejemplo.
             <a
               href="https://docs.n8n.io/data/data-structure/"
               target="_blank"
               rel="noopener noreferrer"
               >Cómo viajan los datos en n8n →</a
             >
-          </div>
-          <div class="lab-grid">
-            <div class="panel">
-              <span class="panel-title">01 / DATOS DE ENTRADA</span>
-              <div class="examples" role="group" aria-label="Ejemplos de datos">
-                <button class="small" data-sample="normal">3 leads</button
-                ><button class="small" data-sample="missing">
-                  Datos incompletos</button
-                ><button class="small" data-sample="empty">Sin items</button>
-              </div>
-              <label for="labInput"
-                >Array de items n8n: [{ "json": { … } }]</label
-              ><textarea
-                id="labInput"
-                spellcheck="false"
-                aria-describedby="inputHint labError"
-              ></textarea
-              ><small id="inputHint"
-                >email: texto o null · score: número o null. Máximo 100
-                items.</small
-              >
-              <div class="lab-controls">
-                <label for="threshold">Puntaje mínimo (IF ≥)</label
-                ><input
-                  id="threshold"
-                  type="number"
-                  value="70"
-                  min="0"
-                  max="100"
-                  step="1"
-                />
-              </div>
-              <div class="actions">
-                <button class="primary" id="runLab">Ejecutar ejemplo →</button
-                ><button id="resetLab" class="ghost">Restablecer</button>
-              </div>
-              <p id="labError" class="error" role="alert" hidden></p>
-            </div>
-            <div class="panel">
-              <span class="panel-title">02 / INSPECTOR DEL FLUJO</span>
-              <div
-                class="pipeline"
-                role="group"
-                aria-label="Paso a inspeccionar"
-              >
-                <button data-step="0" aria-current="step">1. Entrada</button
-                ><button data-step="1">2. Edit Fields</button
-                ><button data-step="2">3. IF</button>
-              </div>
-              <p class="lab-help" id="labHelp"></p>
-              <div class="code-box">
-                <pre
-                  id="labOutput"
-                  aria-label="Resultado de la simulación"
-                ></pre>
-              </div>
-              <div class="expression">
-                <code id="labExpression"></code
-                ><button
-                  class="small"
-                  id="copyExpression"
-                  aria-label="Copiar expresión mostrada"
-                >
-                  Copiar
-                </button>
-              </div>
-              <div class="actions" style="margin-top: 16px">
-                <button id="nextStep" class="small">Siguiente paso →</button
-                ><span
-                  class="muted"
-                  id="labStatus"
-                  role="status"
-                  style="font-size: 11px"
-                ></span>
-              </div>
-            </div>
-          </div>
-          <div class="notice">
-            En Edit Fields, conservamos los demás campos y normalizamos email y
-            score. En IF, comparamos score como Number. Probá 70, 90 y 0: ¿qué
-            pasa con un puntaje exactamente igual al mínimo?
-          </div>
+          </p>
         </section>
         <section id="view-quiz" aria-labelledby="quizTitle" hidden>
           <div class="section-head">
@@ -2064,24 +2255,6 @@ management and policies by vote, contract, or otherwise. Control can be direct o
               ></div>
             </aside>
           </div>
-        </section>
-        <section id="view-roadmap" aria-labelledby="roadmapTitle" hidden>
-          <div class="section-head">
-            <div>
-              <span class="section-kicker">DEL PRIMER ITEM A PRODUCCIÓN</span>
-              <h2 id="roadmapTitle" tabindex="-1">Tu ruta para dominar n8n.</h2>
-              <p>
-                Seis etapas. Proyectos concretos. Marcá cada objetivo cuando
-                puedas hacerlo por tu cuenta.
-              </p>
-            </div>
-          </div>
-          <div class="notice">
-            Esta ruta es una autoevaluación. El progreso se guarda en este
-            navegador y no se sincroniza entre dispositivos. Practicá los
-            proyectos en tu instancia de n8n.
-          </div>
-          <div class="road-grid" id="roadGrid"></div>
         </section>
         <section id="view-examples" aria-labelledby="examplesTitle" hidden>
           <div class="section-head">
@@ -4974,80 +5147,6 @@ management and policies by vote, contract, or otherwise. Control can be direct o
           doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/",
         },
       ];
-      const roadmap = [
-        {
-          title: "Pensar en items",
-          level: "01 / FUNDAMENTOS",
-          desc: "Proyecto: creá un flujo manual que transforme tres contactos de ejemplo.",
-          nodes: ["Manual Trigger", "Set / Edit Fields", "Code"],
-          tasks: [
-            "Distingo un objeto, un array y un item con su clave json.",
-            "Mapeo campos con $json y pruebo con más de un item.",
-            "Inspecciono la entrada y salida de cada nodo.",
-          ],
-          doc: "https://docs.n8n.io/data/data-structure/",
-        },
-        {
-          title: "Decidir y transformar",
-          level: "02 / LÓGICA",
-          desc: "Proyecto: separá leads por puntaje y procesá una lista de productos.",
-          nodes: ["IF", "Switch", "Split Out", "Aggregate"],
-          tasks: [
-            "Configuro IF y verifico ambas ramas con datos de prueba.",
-            "Convierto un array en items y vuelvo a agruparlos.",
-            "Resuelvo campos vacíos y diferencias entre texto y números.",
-          ],
-          doc: "https://docs.n8n.io/flow-logic/",
-        },
-        {
-          title: "Conectar con el mundo",
-          level: "03 / APIS Y EVENTOS",
-          desc: "Proyecto: recibí un formulario por webhook y consultá una API.",
-          nodes: ["Webhook", "HTTP Request", "Respond to Webhook"],
-          tasks: [
-            "Distingo URL de prueba y producción de un Webhook.",
-            "Configuro autenticación, body, headers y paginación.",
-            "Devuelvo una respuesta HTTP y pruebo entradas inválidas.",
-          ],
-          doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/",
-        },
-        {
-          title: "Diseñar para los errores",
-          level: "04 / CONFIABILIDAD",
-          desc: "Proyecto: construí una sincronización que tolere fallos y eventos repetidos.",
-          nodes: ["Error Trigger", "Stop and Error", "Wait"],
-          tasks: [
-            "Provoco un fallo y recibo una alerta del error workflow.",
-            "Defino reintentos limitados para errores transitorios y rate limits.",
-            "Evito duplicados con un ID único y un registro persistente.",
-          ],
-          doc: "https://docs.n8n.io/flow-logic/error-handling/",
-        },
-        {
-          title: "Agregar IA con criterio",
-          level: "05 / IA APLICADA",
-          desc: "Proyecto: clasificá tickets con IA y derivá los casos inciertos a una persona.",
-          nodes: ["AI Agent"],
-          tasks: [
-            "Defino una salida estructurada y valido el resultado.",
-            "Pruebo casos ambiguos y una ruta de revisión humana.",
-            "Limito herramientas, costos y datos compartidos con el modelo.",
-          ],
-          doc: "https://docs.n8n.io/advanced-ai/",
-        },
-        {
-          title: "Llevarlo a producción",
-          level: "06 / OPERACIÓN",
-          desc: "Proyecto: publicá un flujo documentado que puedas mantener y diagnosticar.",
-          nodes: ["Schedule Trigger", "HTTP Request"],
-          tasks: [
-            "Configuro zona horaria, credenciales y acceso mínimo.",
-            "Pruebo volumen, datos incompletos y fallos de servicios.",
-            "Documento el flujo, monitoreo ejecuciones y preparo recuperación.",
-          ],
-          doc: "https://docs.n8n.io/workflows/",
-        },
-      ];
       const businessExamples = [
         {
           id: "pedidos",
@@ -7171,11 +7270,8 @@ management and policies by vote, contract, or otherwise. Control can be direct o
       businessExamples.push(buildMonthlyExample(monthlyScenario), chunkExample);
 
       const stateKey = "automationhub.n8n.learning.v1";
-      let state = { favorites: [], mastered: [], solved: [], tasks: [] };
+      let state = { favorites: [], mastered: [], solved: [] };
       const validNames = new Set(nodes.map((n) => n.name));
-      const validTasks = new Set(
-        roadmap.flatMap((m, i) => m.tasks.map((_, j) => `${i}-${j}`)),
-      );
       try {
         const saved = JSON.parse(localStorage.getItem(stateKey));
         if (saved && typeof saved === "object") {
@@ -7183,9 +7279,7 @@ management and policies by vote, contract, or otherwise. Control can be direct o
             const allowed =
               key === "solved"
                 ? new Set(questions.map((q) => q.id))
-                : key === "tasks"
-                  ? validTasks
-                  : validNames;
+                : validNames;
             state[key] = Array.isArray(saved[key])
               ? [
                   ...new Set(
@@ -7196,6 +7290,8 @@ management and policies by vote, contract, or otherwise. Control can be direct o
                 ]
               : [];
           }
+          // Preserve old route progress on save, even though the route is no longer displayed.
+          if (Array.isArray(saved.tasks)) state.tasks = saved.tasks;
         }
       } catch {
         $("storageNote").hidden = false;
@@ -7214,8 +7310,6 @@ management and policies by vote, contract, or otherwise. Control can be direct o
         $("masteredCount").textContent = state.mastered.length;
         $("quizCount").textContent =
           `${state.solved.length}/${questions.length}`;
-        $("roadCount").textContent =
-          `${Math.round((state.tasks.length / validTasks.size) * 100)}%`;
         $("quizSummary").textContent =
           `${state.solved.length} de ${questions.length} resueltos`;
         $("quizProgress").style.width =
@@ -7232,7 +7326,8 @@ management and policies by vote, contract, or otherwise. Control can be direct o
       }
       let currentView = "library";
       function showView(view, focus = true) {
-        if (!["library", "lab", "quiz", "roadmap", "examples"].includes(view))
+        if (view === "roadmap") view = "examples";
+        if (!["library", "lab", "quiz", "examples"].includes(view))
           view = "library";
         currentView = view;
         document.querySelectorAll("main > section").forEach((section) => {
@@ -7447,7 +7542,7 @@ management and policies by vote, contract, or otherwise. Control can be direct o
             $("searchInput")
           ).focus({ preventScroll: true });
       });
-      // The lab deliberately supports a fixed transformation, without evaluating user code.
+      // The lab simulates Edit Fields and IF without evaluating expressions from input.
       const samples = {
         normal: [
           { json: { name: "Ana", email: " ANA@EJEMPLO.COM ", score: 85 } },
@@ -7461,153 +7556,369 @@ management and policies by vote, contract, or otherwise. Control can be direct o
         ],
         empty: [],
       };
-      let labStep = 0,
-        labResult = null;
-      function loadSample(key) {
-        $("labInput").value = JSON.stringify(samples[key], null, 2);
-        labStep = 0;
-        runLab();
+      let labItems = [];
+      let labStep = 2;
+      let labJsonDirty = false;
+
+      function labName(data, index) {
+        return typeof data.name === "string" && data.name.trim()
+          ? data.name
+          : "Lead " + (index + 1);
       }
-      function readLab() {
-        if ($("labInput").value.length > 100000)
-          throw new Error("El ejemplo es demasiado grande. Usá hasta 100 KB.");
+
+      function renderLeadEditors() {
+        const container = $("labLeads");
+        container.innerHTML = labItems
+          .map(({ json: lead }, index) => {
+            const number = index + 1;
+            return (
+              '<fieldset class="lab-lead" data-lead="' +
+              index +
+              '">' +
+              "<legend>Lead " +
+              number +
+              "</legend>" +
+              '<label>Nombre<input data-field="name" value="' +
+              escapeHTML(typeof lead.name === "string" ? lead.name : "") +
+              '" /></label>' +
+              '<label>Email<input data-field="email" inputmode="email" value="' +
+              escapeHTML(lead.email ?? "") +
+              '" /></label>' +
+              '<label>Puntaje<input data-field="score" type="number" step="any" value="' +
+              (lead.score ?? "") +
+              '" /></label>' +
+              '<button class="small ghost" data-remove-lead aria-label="Quitar lead ' +
+              number +
+              '">×</button>' +
+              "</fieldset>"
+            );
+          })
+          .join("");
+        if (!labItems.length)
+          container.innerHTML =
+            '<p class="lab-empty">Todavía no hay leads. Agregá uno o cargá los datos de ejemplo.</p>';
+        $("addLead").disabled = labItems.length >= 100;
+      }
+
+      function syncLabJson() {
+        if (!labJsonDirty)
+          $("labInput").value = JSON.stringify(labItems, null, 2);
+      }
+
+      function setLabItems(items) {
+        labItems = structuredClone(items);
+        labJsonDirty = false;
+        $("labInput").removeAttribute("aria-invalid");
+        $("labJsonError").hidden = true;
+        syncLabJson();
+        renderLeadEditors();
+        renderLab();
+      }
+
+      function loadSample(key) {
+        setLabItems(samples[key]);
+      }
+
+      function readLabInput() {
+        const input = $("labInput").value;
+        if (input.length > 100000)
+          throw new Error("Usá un JSON de hasta 100.000 caracteres.");
         let items;
         try {
-          items = JSON.parse($("labInput").value);
+          items = JSON.parse(input);
         } catch {
           throw new Error(
-            "El JSON no es válido. Revisá comillas dobles, comas y corchetes.",
+            "Revisá las comillas, las comas y los corchetes del JSON.",
           );
         }
         if (!Array.isArray(items) || items.length > 100)
           throw new Error("Usá un array con un máximo de 100 items.");
-        for (let i = 0; i < items.length; i++) {
-          const data = items[i]?.json;
+        for (const [index, item] of items.entries()) {
+          const data = item?.json;
+          const label = "Item " + (index + 1) + ": ";
           if (!data || typeof data !== "object" || Array.isArray(data))
-            throw new Error(`El item ${i + 1} debe contener un objeto "json".`);
+            throw new Error(label + 'debe contener un objeto "json".');
           if (data.email != null && typeof data.email !== "string")
             throw new Error(
-              `Item ${i + 1}: email debe ser texto, null o estar ausente.`,
+              label + "email debe ser texto, null o estar ausente.",
             );
-          if (
-            data.score != null &&
-            (typeof data.score !== "number" || !Number.isFinite(data.score))
-          )
+          if (data.score != null && !Number.isFinite(data.score))
             throw new Error(
-              `Item ${i + 1}: score debe ser un número, null o estar ausente. Probá 85 en lugar de "85".`,
+              label +
+                'score debe ser numérico, null o estar ausente. Probá 85 en lugar de "85".',
             );
         }
-        const threshold = $("threshold").valueAsNumber;
-        if (
-          !Number.isFinite(threshold) ||
-          threshold < 0 ||
-          threshold > 100 ||
-          !Number.isInteger(threshold)
-        )
-          throw new Error(
-            "El puntaje mínimo debe ser un entero entre 0 y 100.",
-          );
-        const transformed = items.map((item) => ({
+        return items;
+      }
+
+      function leadValue(value) {
+        if (value == null) return "Sin valor";
+        if (typeof value === "string") return escapeHTML(JSON.stringify(value));
+        return escapeHTML(value);
+      }
+
+      function leadList(rows, renderItem) {
+        if (!rows.length) return '<p class="lab-empty">Sin items</p>';
+        return (
+          '<ul class="lab-output-list">' +
+          rows
+            .map(
+              ({ source, item, index }) =>
+                '<li data-lab-result="' +
+                index +
+                '"><strong>' +
+                escapeHTML(labName(item.json, index)) +
+                "</strong>" +
+                renderItem(source.json, item.json) +
+                "</li>",
+            )
+            .join("") +
+          "</ul>"
+        );
+      }
+
+      function fieldChange(label, before, after) {
+        const oldValue = leadValue(before);
+        const newValue = leadValue(after);
+        const change =
+          before === after
+            ? newValue
+            : oldValue +
+              ' → <span class="lab-value-changed">' +
+              newValue +
+              "</span>";
+        return '<span class="lab-value">' + label + " " + change + "</span>";
+      }
+
+      function renderLab() {
+        const thresholdInput = $("threshold");
+        const threshold = thresholdInput.valueAsNumber;
+        const validRule =
+          Number.isInteger(threshold) && thresholdInput.validity.valid;
+        const invalidScore = $("labLeads").querySelector("input:invalid");
+        const inclusive = $("labOperator").value === "gte";
+        const operator = inclusive ? "≥" : ">";
+        const transformed = labItems.map((item) => ({
           json: {
             ...item.json,
             email: (item.json.email ?? "").trim().toLowerCase(),
             score: item.json.score ?? 0,
           },
         }));
-        return {
-          items,
-          transformed,
-          threshold,
-          branches: {
-            true: transformed.filter((item) => item.json.score >= threshold),
-            false: transformed.filter((item) => item.json.score < threshold),
-          },
-        };
-      }
-      function runLab() {
-        try {
-          labResult = readLab();
-          $("labError").hidden = true;
-          $("labInput").removeAttribute("aria-invalid");
-          $("threshold").removeAttribute("aria-invalid");
-          $("labStatus").textContent = "Ejemplo actualizado";
-          renderLab();
-        } catch (error) {
-          labResult = null;
-          $("labError").textContent = error.message;
-          $("labError").hidden = false;
-          $("labOutput").textContent =
-            "Corregí los datos de entrada para continuar.";
-          $("labHelp").textContent =
-            "No se ejecutó la simulación: hay un dato inválido.";
-          $("labStatus").textContent = "";
-          $("labExpression").textContent = "";
-          $("copyExpression").disabled = true;
-          $("nextStep").disabled = true;
+        const rows = transformed.map((item, index) => ({
+          source: labItems[index],
+          item,
+          index,
+        }));
+        const accepted = [];
+        const rejected = [];
+        if (validRule && !invalidScore) {
+          for (const row of rows) {
+            const score = row.item.json.score;
+            const passes = inclusive ? score >= threshold : score > threshold;
+            (passes ? accepted : rejected).push(row);
+          }
         }
-      }
-      function renderLab() {
-        if (!labResult) return;
-        const r = labResult;
+        const error = invalidScore
+          ? "Ingresá un puntaje numérico o dejá el campo vacío."
+          : !validRule
+            ? "El mínimo debe ser un entero entre 0 y 100."
+            : "";
+        $("labError").textContent = error;
+        $("labError").hidden = !error;
+        thresholdInput.setAttribute("aria-invalid", String(!validRule));
+        $("labInputCount").textContent = labItems.length + " items";
+        $("labEditCount").textContent = transformed.length + " items";
+        $("labIfCount").textContent = error
+          ? "Revisá la entrada"
+          : accepted.length + " true · " + rejected.length + " false";
+
+        const titles = [
+          "Datos de entrada",
+          "Antes y después",
+          "Decisión del IF",
+        ];
         const descriptions = [
-          `Entrada de ejemplo: ${r.items.length} items. Cada objeto json contiene los datos de un lead. En tu instancia podés preparar estos datos y fijar (pin) la salida de un nodo para practicar.`,
-          'Edit Fields: conservamos los otros campos, quitamos espacios y pasamos el email a minúsculas. Si falta email usamos ""; si falta score usamos 0. Esto no valida el formato del email.',
-          `IF evalúa score ≥ ${r.threshold} en cada item. True: ${r.branches.true.length} items. False: ${r.branches.false.length} items. Los items se separan sin cambiar sus datos.`,
+          "Cada lead entra como un item. Los datos de ejemplo se muestran tal como llegan al flujo.",
+          "Edit Fields quita espacios del email, lo convierte a minúsculas y usa 0 cuando falta el puntaje.",
+          "IF evalúa el puntaje de cada item y lo envía a una de las dos ramas.",
         ];
-        const expressions = [
-          "{{ $json.email }}",
-          'email: {{ ($json.email ?? "").trim().toLowerCase() }}\nscore: {{ $json.score ?? 0 }}',
-          `Valor izquierdo: {{ $json.score }}\nTipo: Number · Operación: is greater than or equal to\nValor derecho: ${r.threshold}`,
-        ];
+        $("labStepTitle").textContent = titles[labStep];
         $("labHelp").textContent = descriptions[labStep];
-        $("labOutput").textContent = JSON.stringify(
-          [r.items, r.transformed, r.branches][labStep],
-          null,
-          2,
-        );
-        $("labExpression").textContent = expressions[labStep];
-        $("copyExpression").disabled = false;
-        $("nextStep").disabled = labStep === 2;
-        document.querySelectorAll("[data-step]").forEach((btn) => {
-          if (Number(btn.dataset.step) === labStep)
-            btn.setAttribute("aria-current", "step");
-          else btn.removeAttribute("aria-current");
+        document.querySelectorAll(".lab-node").forEach((button) => {
+          if (Number(button.dataset.step) === labStep)
+            button.setAttribute("aria-current", "step");
+          else button.removeAttribute("aria-current");
         });
+
+        let output;
+        let expression;
+        if (labStep === 0) {
+          $("labVisual").innerHTML = leadList(
+            rows,
+            (input) =>
+              '<span class="lab-value">Email ' +
+              leadValue(input.email) +
+              "</span>" +
+              '<span class="lab-value">Puntaje ' +
+              leadValue(input.score) +
+              "</span>",
+          );
+          output = labItems;
+          expression = "{{ $json.email }}";
+        } else if (labStep === 1) {
+          $("labVisual").innerHTML = leadList(
+            rows,
+            (input, item) =>
+              fieldChange("Email", input.email, item.email) +
+              fieldChange("Puntaje", input.score, item.score),
+          );
+          output = transformed;
+          expression =
+            'email: {{ ($json.email ?? "").trim().toLowerCase() }}\nscore: {{ $json.score ?? 0 }}';
+        } else if (error) {
+          $("labVisual").innerHTML =
+            '<p class="lab-empty">Corregí el puntaje para ver las dos ramas.</p>';
+        } else {
+          $("labVisual").innerHTML =
+            '<div class="lab-branches">' +
+            [
+              [true, accepted],
+              [false, rejected],
+            ]
+              .map(
+                ([passed, branch]) =>
+                  '<section class="lab-branch' +
+                  (passed ? "" : " is-false") +
+                  '" data-lab-branch="' +
+                  passed +
+                  '">' +
+                  "<h4>" +
+                  (passed ? "true · Pasa" : "false · No pasa") +
+                  " (" +
+                  branch.length +
+                  ")</h4>" +
+                  leadList(
+                    branch,
+                    (_, item) =>
+                      '<span class="lab-decision">' +
+                      escapeHTML(
+                        item.score + " " + operator + " " + threshold,
+                      ) +
+                      (passed ? " · cumple" : " · no cumple") +
+                      "</span>",
+                  ) +
+                  "</section>",
+              )
+              .join("") +
+            "</div>";
+          output = {
+            true: accepted.map(({ item }) => item),
+            false: rejected.map(({ item }) => item),
+          };
+          expression =
+            "Valor izquierdo: {{ $json.score }}\nTipo: Number · Operación: " +
+            (inclusive ? "is greater than or equal to" : "is greater than") +
+            "\nValor derecho: " +
+            threshold;
+        }
+        $("labOutput").textContent =
+          output === undefined
+            ? "Corregí el puntaje para inspeccionar la salida."
+            : JSON.stringify(output, null, 2);
+        $("labExpression").textContent = expression || "";
+        $("copyExpression").disabled = !expression;
+        const status =
+          labStep === 2 && !error
+            ? "Rama true: " +
+              accepted.length +
+              ". Rama false: " +
+              rejected.length +
+              "."
+            : "";
+        if ($("labStatus").textContent !== status)
+          $("labStatus").textContent = status;
       }
+
       document
         .querySelectorAll("[data-sample]")
-        .forEach((btn) =>
-          btn.addEventListener("click", () => loadSample(btn.dataset.sample)),
+        .forEach((button) =>
+          button.addEventListener("click", () =>
+            loadSample(button.dataset.sample),
+          ),
         );
-      document.querySelectorAll("[data-step]").forEach((btn) =>
-        btn.addEventListener("click", () => {
-          labStep = Number(btn.dataset.step);
-          runLab();
-        }),
-      );
-      $("runLab").addEventListener("click", () => {
-        labStep = 2;
-        runLab();
+      document.querySelectorAll(".lab-node").forEach((button) => {
+        button.querySelector(".lab-node-icon").innerHTML = nodeIcon(
+          button.dataset.labIcon,
+        );
+        button.addEventListener("click", () => {
+          labStep = Number(button.dataset.step);
+          renderLab();
+        });
+      });
+      $("labLeads").addEventListener("input", (event) => {
+        const input = event.target;
+        const lead =
+          labItems[Number(input.closest("[data-lead]").dataset.lead)].json;
+        const field = input.dataset.field;
+        if (input.validity.badInput) {
+          renderLab();
+          return;
+        }
+        if (field === "score") {
+          if (input.value === "") delete lead.score;
+          else lead.score = input.valueAsNumber;
+        } else {
+          lead[field] = input.value;
+        }
+        syncLabJson();
+        renderLab();
+      });
+      $("labLeads").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-remove-lead]");
+        if (!button) return;
+        const index = Number(button.closest("[data-lead]").dataset.lead);
+        labItems.splice(index, 1);
+        syncLabJson();
+        renderLeadEditors();
+        renderLab();
+        const nextIndex = Math.min(index, labItems.length - 1);
+        (
+          $("labLeads").querySelector(
+            '[data-lead="' + nextIndex + '"] [data-remove-lead]',
+          ) || $("addLead")
+        ).focus();
+      });
+      $("addLead").addEventListener("click", () => {
+        if (labItems.length >= 100) return;
+        labItems.push({ json: { name: "", email: "", score: 0 } });
+        syncLabJson();
+        renderLeadEditors();
+        renderLab();
+        $("labLeads").querySelector(".lab-lead:last-child input").focus();
       });
       $("resetLab").addEventListener("click", () => {
         $("threshold").value = 70;
+        $("labOperator").value = "gte";
+        labStep = 2;
         loadSample("normal");
       });
-      $("nextStep").addEventListener("click", () => {
-        labStep = Math.min(2, labStep + 1);
-        runLab();
+      $("threshold").addEventListener("input", renderLab);
+      $("labOperator").addEventListener("change", renderLab);
+      $("labInput").addEventListener("input", () => {
+        labJsonDirty = true;
+        $("labInput").removeAttribute("aria-invalid");
+        $("labJsonError").hidden = true;
       });
-      function invalidateLab() {
-        labResult = null;
-        $("labStatus").textContent = "Cambios pendientes de ejecutar";
-        $("labOutput").textContent =
-          "Ejecutá el ejemplo para ver el resultado actualizado.";
-        $("labExpression").textContent = "";
-        $("copyExpression").disabled = true;
-        $("nextStep").disabled = false;
-      }
-      $("labInput").addEventListener("input", invalidateLab);
-      $("threshold").addEventListener("input", invalidateLab);
+      $("runLab").addEventListener("click", () => {
+        try {
+          setLabItems(readLabInput());
+        } catch (error) {
+          $("labInput").setAttribute("aria-invalid", "true");
+          $("labJsonError").textContent = error.message;
+          $("labJsonError").hidden = false;
+        }
+      });
       $("copyExpression").addEventListener("click", async () => {
         // The IF inspector includes a configuration guide, so copy its text as displayed.
         try {
@@ -7685,62 +7996,15 @@ management and policies by vote, contract, or otherwise. Control can be direct o
           $("quizPanel").querySelector("[data-answer]").focus();
         }
       });
-      function renderRoadmap() {
-        $("roadGrid").innerHTML = roadmap
-          .map((m, i) => {
-            const complete = m.tasks.filter((_, j) =>
-              state.tasks.includes(`${i}-${j}`),
-            ).length;
-            return `<article class="panel road-card"><div class="road-meta"><span>${m.level}</span><span>${complete}/${m.tasks.length} ${complete === m.tasks.length ? "✓" : ""}</span></div><h3>${m.title}</h3><p>${m.desc}</p>${m.tasks.map((task, j) => `<label class="road-check"><input type="checkbox" data-task="${i}-${j}" ${state.tasks.includes(`${i}-${j}`) ? "checked" : ""}><span>${escapeHTML(task)}</span></label>`).join("")}<div class="road-links">${m.nodes
-              .map((name) => {
-                const idx = nodes.findIndex((n) => n.name === name);
-                return idx < 0
-                  ? ""
-                  : `<button data-road-node="${idx}">${escapeHTML(name)} →</button>`;
-              })
-              .join(
-                "",
-              )}<a href="${m.doc}" target="_blank" rel="noopener noreferrer" style="font-size:11px">Guía oficial →</a></div></article>`;
-          })
-          .join("");
-      }
-      $("roadGrid").addEventListener("change", (e) => {
-        const input = e.target.closest("[data-task]");
-        if (!input) return;
-        const id = input.dataset.task;
-        state.tasks = input.checked
-          ? [...new Set([...state.tasks, id])]
-          : state.tasks.filter((x) => x !== id);
-        saveState();
-        // Keep the checkbox and focus in place while updating the module counter.
-        const moduleIndex = Number(id.split("-")[0]),
-          module = roadmap[moduleIndex];
-        const complete = module.tasks.filter((_, j) =>
-          state.tasks.includes(`${moduleIndex}-${j}`),
-        ).length;
-        input
-          .closest("article")
-          .querySelector(".road-meta span:last-child").textContent =
-          `${complete}/${module.tasks.length} ${complete === module.tasks.length ? "✓" : ""}`;
-      });
-      $("roadGrid").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-road-node]");
-        if (btn) openModal(Number(btn.dataset.roadNode));
-      });
       $("resetProgress").addEventListener("click", () => {
-        if (
-          !window.confirm(
-            "¿Borrar favoritos, nodos aprendidos, desafíos resueltos y objetivos de la ruta guardados en este navegador?",
-          )
-        )
+        if (!window.confirm("¿Borrar el progreso guardado en este navegador?"))
           return;
-        state = { favorites: [], mastered: [], solved: [], tasks: [] };
+        state = { favorites: [], mastered: [], solved: [] };
         answered = null;
         questionIndex = 0;
         saveState();
         renderCards();
         renderQuestion();
-        renderRoadmap();
         toast("Progreso borrado");
       });
       // Business recipes are illustrative snapshots, not an n8n execution engine.
@@ -7946,10 +8210,10 @@ management and policies by vote, contract, or otherwise. Control can be direct o
       $("exampleToLab").addEventListener("click", () => {
         const example = currentExample();
         if (!example.lab) return;
-        $("labInput").value = JSON.stringify(example.lab, null, 2);
         $("threshold").value = 70;
-        labStep = 0;
-        runLab();
+        $("labOperator").value = "gte";
+        labStep = 2;
+        setLabItems(example.lab);
         showView("lab");
         $("main").scrollIntoView({ behavior: "instant", block: "start" });
         toast("Datos del ejemplo cargados en el laboratorio");
@@ -8259,7 +8523,6 @@ management and policies by vote, contract, or otherwise. Control can be direct o
       renderExamples();
       renderCards();
       renderQuestion();
-      renderRoadmap();
       loadSample("normal");
       showView(location.hash.slice(1) || "library", false);
     </script>

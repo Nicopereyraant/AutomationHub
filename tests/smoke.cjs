@@ -68,41 +68,61 @@ const { chromium } = require("playwright");
     await page.locator("#studyFilter").selectOption("pending");
     assert.equal(await page.locator(".card").count(), 52);
 
+    await page.locator('.view-tab[data-view="lab"]').click();
+    assert.equal(await page.locator("#labInput").isVisible(), false);
+    assert.equal(await page.locator(".lab-node svg").count(), 3);
+    const branch = (value) => page.locator('[data-lab-branch="' + value + '"]');
+    const names = (value) =>
+      branch(value).locator("li strong").allTextContents();
+    assert.deepEqual(await names(true), ["Ana", "Carla"]);
+    assert.deepEqual(await names(false), ["Bruno"]);
+    await page.locator("#labOperator").selectOption("gt");
+    assert.deepEqual(await names(true), ["Ana"]);
+    assert.match(await branch(false).textContent(), /Carla70 > 70 · no cumple/);
     await page
-      .getByRole("button", { name: "02 Laboratorio", exact: true })
-      .click();
-    await page.locator("#runLab").click();
-    let result = JSON.parse(await page.locator("#labOutput").textContent());
-    assert.deepEqual(
-      result.true.map((x) => x.json.name),
-      ["Ana", "Carla"],
-    );
-    assert.equal(result.true[0].json.email, "ana@ejemplo.com");
-    assert.deepEqual(
-      result.false.map((x) => x.json.name),
-      ["Bruno"],
-    );
+      .locator('#labLeads [data-lead="1"] [data-field="score"]')
+      .fill("90");
+    assert.deepEqual(await names(true), ["Ana", "Bruno"]);
     await page.locator("#threshold").fill("90");
+    assert.deepEqual(await names(true), []);
+    await page.locator("#threshold").fill("101");
     assert.match(
-      await page.locator("#labOutput").textContent(),
-      /Ejecutá el ejemplo/,
+      await page.locator("#labError").textContent(),
+      /entre 0 y 100/,
     );
-    await page.locator("#runLab").click();
-    result = JSON.parse(await page.locator("#labOutput").textContent());
-    assert.equal(result.true.length, 0);
-    assert.equal(result.false.length, 3);
-    await page.locator("#threshold").fill("70");
+    assert.equal(await page.locator("[data-lab-branch]").count(), 0);
+    await page.locator("#resetLab").click();
+
+    await page.locator('[data-step="1"]').click();
+    assert.match(
+      await page.locator("#labVisual").textContent(),
+      /ANA@EJEMPLO\.COM.*→.*ana@ejemplo\.com/,
+    );
     await page.locator('[data-sample="missing"]').click();
-    await page.locator('[data-step="2"]').click();
-    result = JSON.parse(await page.locator("#labOutput").textContent());
-    assert.equal(result.true[0].json.email, "");
-    assert.equal(result.false[0].json.score, 0);
-    await page.locator('[data-sample="empty"]').click();
-    await page.locator("#runLab").click();
-    assert.deepEqual(
-      JSON.parse(await page.locator("#labOutput").textContent()),
-      { true: [], false: [] },
+    assert.match(
+      await page.locator("#labVisual").textContent(),
+      /Puntaje Sin valor → 0/,
     );
+    await page.locator('[data-sample="empty"]').click();
+    assert.match(
+      await page.locator("#labLeads").textContent(),
+      /Todavía no hay leads/,
+    );
+    await page.locator("#addLead").click();
+    assert.ok(
+      await page
+        .locator('[data-field="name"]')
+        .evaluate((input) => input === document.activeElement),
+    );
+    await page.locator('[data-field="name"]').fill("Eva");
+    await page.locator('[data-field="email"]').fill(" EVA@EXAMPLE.COM ");
+    await page.locator('[data-field="score"]').fill("70");
+    await page.locator('[data-step="2"]').click();
+    assert.deepEqual(await names(true), ["Eva"]);
+    await page.locator("#labTechnical summary").click();
+    const result = JSON.parse(await page.locator("#labOutput").textContent());
+    assert.equal(result.true[0].json.email, "eva@example.com");
+
     for (const invalid of [
       "not json",
       "{}",
@@ -112,26 +132,34 @@ const { chromium } = require("playwright");
     ]) {
       await page.locator("#labInput").fill(invalid);
       await page.locator("#runLab").click();
-      assert.equal(await page.locator("#labError").isVisible(), true);
-      assert.equal(await page.locator("#copyExpression").isDisabled(), true);
+      assert.equal(await page.locator("#labJsonError").isVisible(), true);
+      assert.deepEqual(
+        await names(true),
+        ["Eva"],
+        "invalid drafts preserve the visual exercise",
+      );
     }
-    await page.locator("#resetLab").click();
-    await page.locator("#threshold").fill("101");
-    await page.locator("#runLab").click();
-    assert.match(
-      await page.locator("#labError").textContent(),
-      /entre 0 y 100/,
-    );
-    await page.locator("#resetLab").click();
     await page
       .locator("#labInput")
-      .fill('[{"json":{"name":"<img src=x onerror=alert(1)>","score":85}}]');
+      .fill(
+        '[{"json":{"name":"<img src=x onerror=alert(1)>","score":85,"campaign":"test"}}]',
+      );
     await page.locator("#runLab").click();
+    assert.equal(await page.locator("#labJsonError").isVisible(), false);
     assert.equal(
-      await page.locator("#labOutput img").count(),
+      await page.locator("#labVisual img").count(),
       0,
       "user input is rendered as text",
     );
+    assert.deepEqual(await names(true), ["<img src=x onerror=alert(1)>"]);
+    await page.locator('[data-field="name"]').fill("Nora");
+    assert.equal(
+      JSON.parse(await page.locator("#labInput").inputValue())[0].json.campaign,
+      "test",
+    );
+    await page.locator("[data-remove-lead]").click();
+    assert.deepEqual(await names(true), []);
+    await page.locator("#labTechnical summary").click();
 
     await page.getByRole("button", { name: /03 Desafíos/ }).click();
     await page.locator('[data-answer="0"]').click();
@@ -158,16 +186,27 @@ const { chromium } = require("playwright");
       "repeated answers do not add progress",
     );
 
-    await page.getByRole("button", { name: "04 Mi ruta", exact: true }).click();
-    assert.equal(await page.locator("[data-task]").count(), 18);
-    await page.locator('[data-task="0-0"]').check();
-    assert.equal(await page.locator("#roadCount").textContent(), "6%");
+    await page.evaluate(() => {
+      const key = "automationhub.n8n.learning.v1";
+      const saved = JSON.parse(localStorage.getItem(key));
+      localStorage.setItem(key, JSON.stringify({ ...saved, tasks: ["0-0"] }));
+    });
+    await page.goto(url + "#roadmap");
     await page.reload();
-    assert.equal(await page.locator("#view-roadmap").isVisible(), true);
-    assert.equal(await page.locator('[data-task="0-0"]').isChecked(), true);
+    assert.equal(await page.locator("#view-examples").isVisible(), true);
+    assert.equal(await page.locator('[data-view="roadmap"]').count(), 0);
     assert.equal(await page.locator("#quizCount").textContent(), "10/10");
-
-    await page.getByRole("button", { name: /05 Ejemplos/ }).click();
+    await page.locator('[data-view="library"]').first().click();
+    await page.locator('[data-mastered="1"]').click();
+    assert.deepEqual(
+      await page.evaluate(
+        () =>
+          JSON.parse(localStorage.getItem("automationhub.n8n.learning.v1"))
+            .tasks,
+      ),
+      ["0-0"],
+    );
+    await page.getByRole("button", { name: /04 Ejemplos/ }).click();
     assert.equal(await page.locator("[data-example]").count(), 9);
     assert.equal(await page.locator("#examplePrev").isDisabled(), true);
     assert.equal(await page.locator("[data-example-step]").count(), 4);
@@ -350,11 +389,11 @@ const { chromium } = require("playwright");
     assert.equal(await page.locator("#view-lab").isVisible(), true);
     const loadedLead = JSON.parse(await page.locator("#labInput").inputValue());
     assert.equal(loadedLead[0].json.email, "ana@cliente.example");
-    await page.locator("#runLab").click();
     assert.equal(
-      JSON.parse(await page.locator("#labOutput").textContent()).true.length,
-      1,
+      await page.locator('[data-field="email"]').inputValue(),
+      "ana@cliente.example",
     );
+    assert.deepEqual(await names(true), ["Ana"]);
     assert.equal(
       await page.locator("#quizCount").textContent(),
       "10/10",
@@ -627,10 +666,10 @@ const { chromium } = require("playwright");
       "icons preserve their full artwork when scaled",
     );
 
-    // All five views must fit narrow and wide screens without page overflow.
+    // All four views must fit narrow and wide screens without page overflow.
     for (const width of [320, 375, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const view of ["library", "lab", "quiz", "roadmap", "examples"]) {
+      for (const view of ["library", "lab", "quiz", "examples"]) {
         await page.locator(`.view-tab[data-view="${view}"]`).click();
         assert.equal(
           await page.evaluate(
@@ -667,7 +706,6 @@ const { chromium } = require("playwright");
         );
       }
     }
-    await page.locator('.view-tab[data-view="roadmap"]').click();
     // Reset can be cancelled, then confirmed, and survives a reload.
     page.once("dialog", (dialog) => dialog.dismiss());
     await page.locator("#resetProgress").click();
@@ -677,7 +715,14 @@ const { chromium } = require("playwright");
     await page.reload();
     assert.equal(await page.locator("#quizCount").textContent(), "0/10");
     assert.equal(await page.locator("#masteredCount").textContent(), "0");
-    assert.equal(await page.locator('[data-task="0-0"]').isChecked(), false);
+    assert.equal(
+      await page.evaluate(
+        () =>
+          JSON.parse(localStorage.getItem("automationhub.n8n.learning.v1"))
+            .tasks,
+      ),
+      undefined,
+    );
 
     // Blocked or malformed storage must never prevent the application from loading.
     const blocked = await browser.newContext();
@@ -702,7 +747,7 @@ const { chromium } = require("playwright");
     assert.equal(await page.locator("#nodeCount").textContent(), "53");
     assert.deepEqual(errors, []);
     console.log(
-      "PASS: catalogue, keyboard dialog, saved progress, lab branches and validation, all quizzes, roadmap, reset, storage fallback, business examples and guide downloads, monthly create/reuse and confirmation, small subworkflow contracts, SVG icons, budget estimation, and responsive layouts.",
+      "PASS: catalogue, keyboard dialog, saved progress, lab branches and validation, all quizzes, legacy progress, reset, storage fallback, business examples and guide downloads, monthly create/reuse and confirmation, small subworkflow contracts, SVG icons, budget estimation, and responsive layouts.",
     );
   } finally {
     if (browser) await browser.close();
