@@ -69,6 +69,109 @@ const { chromium } = require("playwright");
     assert.equal(await page.locator(".card").count(), 52);
 
     await page.locator('.view-tab[data-view="lab"]').click();
+    assert.equal(
+      await page.locator("#missionTechnical pre").first().isVisible(),
+      false,
+    );
+    assert.equal(await page.locator("#missionConfig").isVisible(), false);
+    await page
+      .locator("#missionNodes")
+      .getByRole("button", { name: "Filter", exact: true })
+      .click();
+    assert.match(
+      await page.locator("#missionNodeFeedback").textContent(),
+      /descartaría/,
+    );
+    assert.equal(await page.locator("#missionConfig").isVisible(), false);
+    await page
+      .locator("#missionNodes")
+      .getByRole("button", { name: "IF", exact: true })
+      .click();
+    await page.locator("#missionExpected").selectOption("true");
+    await page.locator("#missionField").selectOption("name");
+    await page.locator("#missionType").selectOption("number");
+    await page.locator("#missionOperator").selectOption("gt");
+    await page.locator("#missionThreshold").fill("70");
+    const executeRule = page.getByRole("button", { name: "Ejecutar la regla" });
+    await executeRule.click();
+    assert.match(
+      await page.locator("#missionResult").textContent(),
+      /Elegiste name/,
+    );
+    await page.locator("#missionField").selectOption("score");
+    await page.locator("#missionType").selectOption("string");
+    await executeRule.click();
+    assert.match(
+      await page.locator("#missionResult").textContent(),
+      /Elegí Number/,
+    );
+    await page.locator("#missionType").selectOption("number");
+    await executeRule.click();
+    assert.match(
+      await page.locator("#missionResult").textContent(),
+      /Carla queda en false.*no coincidió/,
+    );
+    assert.equal(await page.locator("#missionTransfer").isVisible(), false);
+    assert.deepEqual(
+      await page
+        .locator('[data-mission-branch="false"] li strong')
+        .allTextContents(),
+      ["Bruno", "Carla"],
+    );
+    await page.locator("#missionOperator").selectOption("gte");
+    assert.equal(
+      await page.locator("[data-mission-branch]").count(),
+      0,
+      "changing a rule clears stale output",
+    );
+    await executeRule.click();
+    assert.match(
+      await page.locator("#missionResult").textContent(),
+      /Misión resuelta/,
+    );
+    assert.deepEqual(
+      await page
+        .locator('[data-mission-branch="true"] li strong')
+        .allTextContents(),
+      ["Ana", "Carla"],
+    );
+    await page.locator("#missionTechnical summary").click();
+    const missionOutput = JSON.parse(
+      await page.locator("#missionOutput").textContent(),
+    );
+    assert.equal(missionOutput.condicion.valor, 70);
+    assert.equal(missionOutput.salidas.false.length, 1);
+
+    const [starterDownload] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator("#missionDownload").click(),
+    ]);
+    assert.equal(starterDownload.suggestedFilename(), "n8n-mision-leads.json");
+    const starter = JSON.parse(
+      fs.readFileSync(await starterDownload.path(), "utf8"),
+    );
+    assert.equal(starter.active, false);
+    assert.deepEqual(
+      starter.nodes.map(({ type }) => type),
+      ["n8n-nodes-base.manualTrigger", "n8n-nodes-base.code"],
+    );
+    assert.equal(
+      starter.connections["Manual Trigger"].main[0][0].node,
+      starter.nodes[1].name,
+    );
+    const seed = vm.runInNewContext(
+      "(function () {" + starter.nodes[1].parameters.jsCode + "})()",
+    );
+    assert.equal(
+      JSON.stringify(seed),
+      JSON.stringify(
+        JSON.parse(await page.locator("#missionInput").textContent()),
+      ),
+    );
+    await page.locator("#resetMission").click();
+    assert.equal(await page.locator("#missionConfig").isVisible(), false);
+    assert.equal(await page.locator("#missionTransfer").isVisible(), false);
+    await page.locator('[data-lab-mode="free"]').click();
     assert.equal(await page.locator("#labInput").isVisible(), false);
     assert.equal(await page.locator(".lab-node svg").count(), 3);
     const branch = (value) => page.locator('[data-lab-branch="' + value + '"]');
@@ -161,41 +264,96 @@ const { chromium } = require("playwright");
     assert.deepEqual(await names(true), []);
     await page.locator("#labTechnical summary").click();
 
-    await page.getByRole("button", { name: /03 Desafíos/ }).click();
-    await page.locator('[data-answer="0"]').click();
-    assert.equal(await page.locator("#quizCount").textContent(), "0/10");
-    assert.match(
-      await page.locator("#quizFeedback").textContent(),
-      /Todavía no/,
-    );
-    await page.locator("#quizContinue").click();
-    const solutions = [1, 0, 2, 1, 2, 0, 1, 2, 0, 1];
-    for (let i = 0; i < solutions.length; i++) {
-      await page.locator(`[data-question="${i}"]`).click();
-      await page.locator(`[data-answer="${solutions[i]}"]`).click();
-      assert.equal(
-        await page.locator("#quizCount").textContent(),
-        `${i + 1}/10`,
-      );
-    }
-    await page.locator('[data-question="0"]').click();
-    await page.locator('[data-answer="1"]').click();
-    assert.equal(
-      await page.locator("#quizCount").textContent(),
-      "10/10",
-      "repeated answers do not add progress",
-    );
-
     await page.evaluate(() => {
       const key = "automationhub.n8n.learning.v1";
       const saved = JSON.parse(localStorage.getItem(key));
-      localStorage.setItem(key, JSON.stringify({ ...saved, tasks: ["0-0"] }));
+      localStorage.setItem(
+        key,
+        JSON.stringify({ ...saved, solved: ["items"], tasks: ["0-0"] }),
+      );
     });
+    await page.reload();
+    await page.locator('.view-tab[data-view="quiz"]').click();
+    assert.equal(await page.locator("#quizCount").textContent(), "1/30");
+    assert.equal(await page.locator("[data-quiz-level]").count(), 3);
+    assert.equal(await page.locator("#submitQuiz").isDisabled(), true);
+    await page.locator('[data-answer="0"]').click();
+    await page.locator('[data-answer="1"]').click();
+    await page.locator("#quizNext").click();
+    await page.reload();
+    assert.equal(
+      await page.locator("#quizSummary").textContent(),
+      "1/10 respondidas",
+    );
+    assert.equal(await page.locator("#quizFeedback").count(), 0);
+    await page.locator('[data-question="0"]').click();
+    assert.equal(
+      await page.locator('[data-answer="1"]').getAttribute("aria-pressed"),
+      "true",
+    );
+
+    const solutions = {
+      low: [1, 1, 0, 2, 2, 1, 0, 0, 1, 2],
+      mid: [2, 0, 1, 2, 1, 0, 0, 2, 0, 1],
+      high: [1, 0, 2, 1, 0, 2, 1, 0, 2, 1],
+    };
+    async function fillLevel(level, missingIndex = -1) {
+      await page.locator('[data-quiz-level="' + level + '"]').click();
+      assert.equal(await page.locator("[data-question]").count(), 10);
+      for (const [index, answer] of solutions[level].entries()) {
+        await page.locator('[data-question="' + index + '"]').click();
+        await page
+          .locator(
+            '[data-answer="' +
+              (index === missingIndex ? (answer + 1) % 3 : answer) +
+              '"]',
+          )
+          .click();
+      }
+      assert.equal(
+        await page.locator("#quizFeedback").count(),
+        0,
+        "answers are released after submission",
+      );
+      await page.locator("#submitQuiz").click();
+    }
+    await fillLevel("low", 1);
+    assert.equal(
+      await page.locator("#quizSummary").textContent(),
+      "9/10 correctas",
+    );
+    assert.match(
+      await page.locator("#quizFeedback").textContent(),
+      /Manual Trigger inicia/,
+    );
+    assert.equal(await page.locator("#quizCount").textContent(), "9/30");
+    await page.locator("#retryQuiz").click();
+    assert.equal(
+      await page.locator("#quizSummary").textContent(),
+      "0/10 respondidas",
+    );
+    assert.equal(
+      await page.locator("#quizCount").textContent(),
+      "9/30",
+      "retries preserve prior progress",
+    );
+    await fillLevel("low");
+    await fillLevel("mid");
+    await fillLevel("high");
+    assert.equal(await page.locator("#quizCount").textContent(), "30/30");
+    await page.reload();
+    await page.locator('[data-quiz-level="high"]').click();
+    assert.equal(
+      await page.locator("#quizSummary").textContent(),
+      "10/10 correctas",
+    );
+    assert.equal(await page.locator("#quizCount").textContent(), "30/30");
+
     await page.goto(url + "#roadmap");
     await page.reload();
     assert.equal(await page.locator("#view-examples").isVisible(), true);
     assert.equal(await page.locator('[data-view="roadmap"]').count(), 0);
-    assert.equal(await page.locator("#quizCount").textContent(), "10/10");
+    assert.equal(await page.locator("#quizCount").textContent(), "30/30");
     await page.locator('[data-view="library"]').first().click();
     await page.locator('[data-mastered="1"]').click();
     assert.deepEqual(
@@ -396,7 +554,7 @@ const { chromium } = require("playwright");
     assert.deepEqual(await names(true), ["Ana"]);
     assert.equal(
       await page.locator("#quizCount").textContent(),
-      "10/10",
+      "30/30",
       "examples preserve learning progress",
     );
 
@@ -709,11 +867,11 @@ const { chromium } = require("playwright");
     // Reset can be cancelled, then confirmed, and survives a reload.
     page.once("dialog", (dialog) => dialog.dismiss());
     await page.locator("#resetProgress").click();
-    assert.equal(await page.locator("#quizCount").textContent(), "10/10");
+    assert.equal(await page.locator("#quizCount").textContent(), "30/30");
     page.once("dialog", (dialog) => dialog.accept());
     await page.locator("#resetProgress").click();
     await page.reload();
-    assert.equal(await page.locator("#quizCount").textContent(), "0/10");
+    assert.equal(await page.locator("#quizCount").textContent(), "0/30");
     assert.equal(await page.locator("#masteredCount").textContent(), "0");
     assert.equal(
       await page.evaluate(
@@ -747,7 +905,7 @@ const { chromium } = require("playwright");
     assert.equal(await page.locator("#nodeCount").textContent(), "53");
     assert.deepEqual(errors, []);
     console.log(
-      "PASS: catalogue, keyboard dialog, saved progress, lab branches and validation, all quizzes, legacy progress, reset, storage fallback, business examples and guide downloads, monthly create/reuse and confirmation, small subworkflow contracts, SVG icons, budget estimation, and responsive layouts.",
+      "PASS: catalogue, keyboard dialog, saved progress, guided mission and workflow download, lab branches and validation, all 30 quiz questions, legacy progress, reset, storage fallback, business examples and guide downloads, monthly create/reuse and confirmation, small subworkflow contracts, SVG icons, budget estimation, and responsive layouts.",
     );
   } finally {
     if (browser) await browser.close();

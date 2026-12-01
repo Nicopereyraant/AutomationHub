@@ -1933,6 +1933,191 @@ management and policies by vote, contract, or otherwise. Control can be direct o
           font-size: 20px;
         }
       }
+      .quiz-levels,
+      .mission-fields,
+      .mission-grid,
+      .mission-brief {
+        display: grid;
+        gap: 14px;
+      }
+      .quiz-levels {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-bottom: 18px;
+      }
+      .quiz-level {
+        display: grid;
+        gap: 6px;
+        align-content: start;
+        text-align: left;
+        padding: 15px;
+      }
+      .quiz-level span,
+      .quiz-level small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .quiz-level[aria-pressed="true"],
+      .lab-modes button[aria-pressed="true"],
+      #missionNodes button[aria-pressed="true"],
+      .answer[aria-pressed="true"]:not(:disabled) {
+        border-color: var(--accent);
+        background: #342824;
+      }
+      .answer strong {
+        font-weight: 500;
+      }
+      .answer:disabled {
+        opacity: 1;
+        cursor: default;
+      }
+      .answer small {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .quiz-actions {
+        margin-top: 18px;
+      }
+      .lab-modes {
+        margin-bottom: 16px;
+      }
+      .mission-brief {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        align-items: center;
+        margin-bottom: 16px;
+        border-top: 2px solid var(--accent);
+      }
+      .mission-brief p,
+      .mission-grid p {
+        margin-top: 7px;
+        font-size: 13px;
+      }
+      .mission-leads {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .mission-leads li {
+        display: grid;
+        gap: 6px;
+        padding: 10px;
+        font-size: 13px;
+        background: var(--bg);
+        border-radius: 8px;
+      }
+      .mission-leads span {
+        color: var(--muted);
+        font: 11px var(--mono);
+      }
+      .mission-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+      }
+      #missionNodes {
+        margin: 12px 0;
+      }
+      #missionNodes button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+      }
+      #missionNodes .actual-node-icon {
+        width: 22px;
+        height: 22px;
+      }
+      .mission-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 13px;
+      }
+      .mission-fields label,
+      #missionPrediction label {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .mission-fields input,
+      .mission-fields select,
+      #missionExpected {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        padding: 7px 9px;
+        margin-top: 5px;
+        font-size: 13px;
+      }
+      #missionConfig,
+      #missionTransfer {
+        border-top: 1px solid var(--border);
+        padding-top: 15px;
+        margin-top: 16px;
+      }
+      .mission-feedback {
+        color: var(--text);
+        border-left: 2px solid var(--accent);
+        padding: 5px 10px;
+        margin: 0 0 14px;
+        overflow-wrap: anywhere;
+      }
+      .mission-feedback[data-complete="true"] {
+        border-color: var(--green);
+        color: var(--green);
+      }
+      #missionPrediction {
+        min-width: 0;
+        margin: 0 0 14px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+      #missionPrediction legend {
+        padding: 0 5px;
+        font: 11px var(--mono);
+      }
+      .mission-hint {
+        font-size: 13px;
+        margin: 14px 0;
+      }
+      .mission-hint summary {
+        cursor: pointer;
+      }
+      #missionTransfer h4 {
+        margin: 0;
+      }
+      .mission-download {
+        display: inline-block;
+        margin-top: 8px;
+        font-size: 13px;
+      }
+      @media (max-width: 850px) {
+        .mission-grid,
+        .mission-brief {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 600px) {
+        .quiz-levels {
+          gap: 7px;
+        }
+        .quiz-level {
+          padding: 9px;
+          font-size: 12px;
+        }
+        .quiz-level span {
+          font-size: 10px;
+        }
+        .answer {
+          flex-wrap: wrap;
+        }
+        .answer strong {
+          flex: 1;
+        }
+        .answer small {
+          flex-basis: 100%;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2001,7 +2186,7 @@ management and policies by vote, contract, or otherwise. Control can be direct o
           ><span>nodos marcados<br />como aprendidos</span>
         </div>
         <div class="stat">
-          <strong id="quizCount">0/10</strong
+          <strong id="quizCount">0/30</strong
           ><span>desafíos<br />resueltos</span>
         </div>
       </div>
@@ -2011,7 +2196,7 @@ management and policies by vote, contract, or otherwise. Control can be direct o
           <span class="nav-count" id="libraryCount">—</span></button
         ><button class="view-tab" data-view="lab">02 Laboratorio</button
         ><button class="view-tab" data-view="quiz">
-          03 Desafíos <span class="nav-count">10</span></button
+          03 Desafíos <span class="nav-count">30</span></button
         ><button class="view-tab" data-view="examples">
           04 Ejemplos <span class="nav-count" id="examplesNavCount">9</span>
         </button>
@@ -2082,177 +2267,348 @@ management and policies by vote, contract, or otherwise. Control can be direct o
         <section id="view-lab" aria-labelledby="labTitle" hidden>
           <div class="section-head">
             <div>
-              <h2 id="labTitle" tabindex="-1">Probá un flujo de leads</h2>
+              <h2 id="labTitle" tabindex="-1">Laboratorio de leads</h2>
               <p>
-                Editá los leads y la regla del IF. Elegí un paso para ver qué le
-                pasa a cada item.
+                Resolvé un caso paso a paso o probá tus propios datos en el
+                flujo visual.
               </p>
             </div>
           </div>
           <div
-            class="lab-flow"
+            class="lab-modes actions"
             role="group"
-            aria-label="Pasos del flujo de leads"
+            aria-label="Modo de práctica"
           >
-            <button
-              class="lab-node"
-              data-step="0"
-              data-lab-icon="Manual Trigger"
-            >
-              <span class="lab-node-icon" aria-hidden="true"></span>
-              <span
-                ><strong>Entrada</strong><small id="labInputCount"></small
-              ></span>
+            <button class="small" data-lab-mode="mission" aria-pressed="true">
+              Misión guiada
             </button>
-            <span class="lab-wire" aria-hidden="true">→</span>
-            <button
-              class="lab-node"
-              data-step="1"
-              data-lab-icon="Set / Edit Fields"
-            >
-              <span class="lab-node-icon" aria-hidden="true"></span>
-              <span
-                ><strong>Edit Fields</strong><small id="labEditCount"></small
-              ></span>
-            </button>
-            <span class="lab-wire" aria-hidden="true">→</span>
-            <button
-              class="lab-node"
-              data-step="2"
-              data-lab-icon="IF"
-              aria-current="step"
-            >
-              <span class="lab-node-icon" aria-hidden="true"></span>
-              <span><strong>IF</strong><small id="labIfCount"></small></span>
+            <button class="small" data-lab-mode="free" aria-pressed="false">
+              Explorar libremente
             </button>
           </div>
-          <div class="lab-grid">
-            <div class="panel lab-editor">
-              <h3>Datos y regla</h3>
-              <div
-                class="lab-samples actions"
-                role="group"
-                aria-label="Datos de ejemplo"
-              >
-                <button class="small" data-sample="normal">3 leads</button>
-                <button class="small" data-sample="missing">
-                  Datos incompletos
-                </button>
-                <button class="small" data-sample="empty">Sin items</button>
-              </div>
-              <div id="labLeads" class="lab-leads"></div>
-              <div class="actions">
-                <button class="small" id="addLead">+ Agregar lead</button>
-                <button class="small ghost" id="resetLab">Restablecer</button>
-              </div>
-              <div class="lab-rule" role="group" aria-label="Regla de IF">
-                <label for="labOperator">Regla para el puntaje</label>
-                <div>
-                  <select id="labOperator">
-                    <option value="gte">Mayor o igual (≥)</option>
-                    <option value="gt">Mayor que (&gt;)</option>
-                  </select>
-                  <label class="sr-only" for="threshold">Puntaje mínimo</label>
-                  <input
-                    id="threshold"
-                    type="number"
-                    value="70"
-                    min="0"
-                    max="100"
-                    step="1"
-                    aria-describedby="labError"
-                  />
-                </div>
-                <p class="lab-rule-hint">
-                  Probá las dos reglas con un lead cuyo puntaje sea igual al
-                  mínimo.
-                </p>
-                <p id="labError" class="error" role="alert" hidden></p>
-              </div>
-            </div>
-            <div class="panel lab-inspector">
-              <h3 id="labStepTitle">Decisión del IF</h3>
-              <p id="labHelp" class="lab-help"></p>
-              <p id="labStatus" class="sr-only" role="status"></p>
-              <div id="labVisual"></div>
-            </div>
-          </div>
-          <details class="panel lab-technical" id="labTechnical">
-            <summary>Ver JSON y configuración de n8n</summary>
-            <div class="lab-technical-grid">
+          <div id="labMission">
+            <div class="panel mission-brief">
               <div>
-                <label for="labInput">Entrada en formato n8n</label>
-                <textarea
-                  id="labInput"
-                  spellcheck="false"
-                  aria-describedby="inputHint labJsonError"
-                ></textarea>
-                <p class="muted" id="inputHint">
-                  Hasta 100 items. Cada item contiene un objeto
-                  <code>json</code>.
+                <h3>Separá los leads para ventas</h3>
+                <p>
+                  Mandá a ventas los leads con 70 puntos o más. Conservá los
+                  demás para revisión.
                 </p>
-                <button id="runLab" class="small">Aplicar JSON</button>
-                <p id="labJsonError" class="error" role="alert" hidden></p>
               </div>
-              <div>
-                <p class="lab-code-label">Salida del paso seleccionado</p>
-                <div class="code-box">
-                  <pre
-                    id="labOutput"
-                    aria-label="Resultado de la simulación"
-                  ></pre>
-                </div>
-                <div class="expression">
-                  <code id="labExpression"></code>
-                  <button
-                    class="small"
-                    id="copyExpression"
-                    aria-label="Copiar configuración del paso"
+              <ul
+                class="mission-leads"
+                id="missionLeads"
+                aria-label="Leads de la misión"
+              ></ul>
+            </div>
+            <div class="mission-grid">
+              <div class="panel">
+                <h3>1. Elegí un nodo</h3>
+                <p class="muted">
+                  Necesitás dos salidas para conservar todos los leads.
+                </p>
+                <div
+                  id="missionNodes"
+                  class="actions"
+                  role="group"
+                  aria-label="Nodo de decisión"
+                ></div>
+                <p
+                  class="mission-feedback"
+                  id="missionNodeFeedback"
+                  role="status"
+                  hidden
+                ></p>
+                <form id="missionConfig" hidden>
+                  <h3>2. Configurá la regla</h3>
+                  <div class="mission-fields">
+                    <label
+                      >Campo
+                      <select id="missionField" required>
+                        <option value="">Elegí un campo</option>
+                        <option value="email">email</option>
+                        <option value="score">score</option>
+                        <option value="name">name</option>
+                      </select>
+                    </label>
+                    <label
+                      >Tipo
+                      <select id="missionType" required>
+                        <option value="">Elegí un tipo</option>
+                        <option value="string">String (texto)</option>
+                        <option value="number">Number (número)</option>
+                      </select>
+                    </label>
+                    <label
+                      >Operador
+                      <select id="missionOperator" required>
+                        <option value="">Elegí una comparación</option>
+                        <option value="gt">Mayor que (&gt;)</option>
+                        <option value="gte">Mayor o igual (≥)</option>
+                      </select>
+                    </label>
+                    <label
+                      >Valor
+                      <input
+                        id="missionThreshold"
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="1"
+                        placeholder="0–100"
+                        required
+                      />
+                    </label>
+                  </div>
+                  <details class="mission-hint">
+                    <summary>Ver una pista</summary>
+                    <p>
+                      El campo <code>score</code> trae un número. Fijate si la
+                      persona con el puntaje justo en el mínimo tiene que pasar.
+                    </p>
+                  </details>
+                  <fieldset id="missionPrediction" hidden>
+                    <legend>Antes de ejecutar</legend>
+                    <label for="missionExpected"
+                      >¿Dónde esperás que quede Carla, que tiene 70?</label
+                    >
+                    <select id="missionExpected">
+                      <option value="">Elegí una rama</option>
+                      <option value="true">true · Ventas</option>
+                      <option value="false">false · Revisión</option>
+                    </select>
+                  </fieldset>
+                  <div class="actions">
+                    <button class="primary small" type="submit">
+                      Ejecutar la regla
+                    </button>
+                    <button class="small ghost" type="button" id="resetMission">
+                      Reiniciar misión
+                    </button>
+                  </div>
+                </form>
+              </div>
+              <div class="panel">
+                <h3>3. Inspeccioná la ejecución</h3>
+                <p
+                  id="missionResult"
+                  class="mission-feedback"
+                  tabindex="-1"
+                  role="status"
+                >
+                  Elegí un nodo y ejecutá una regla para ver las dos ramas.
+                </p>
+                <div id="missionBranches"></div>
+                <div id="missionTransfer" hidden>
+                  <h4>Repetilo en n8n</h4>
+                  <p>
+                    Importá el archivo, conectá un nodo IF a «Leads de prueba» y
+                    configurá la misma regla. Ejecutá el workflow manualmente y
+                    comprobá ambas salidas.
+                  </p>
+                  <a
+                    class="mission-download"
+                    id="missionDownload"
+                    download="n8n-mision-leads.json"
+                    >Descargar workflow de práctica ↓</a
                   >
-                    Copiar
-                  </button>
                 </div>
               </div>
             </div>
-          </details>
-          <p class="lab-caption">
-            Simulación en el navegador con datos de ejemplo.
-            <a
-              href="https://docs.n8n.io/data/data-structure/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Cómo viajan los datos en n8n →</a
+            <details id="missionTechnical" class="panel lab-technical">
+              <summary>Ver JSON y lógica en n8n</summary>
+              <div class="lab-technical-grid">
+                <div>
+                  <p class="lab-code-label">Entrada del IF</p>
+                  <div class="code-box"><pre id="missionInput"></pre></div>
+                </div>
+                <div>
+                  <p class="lab-code-label">
+                    Configuración y salidas de la ejecución
+                  </p>
+                  <div class="code-box"><pre id="missionOutput"></pre></div>
+                </div>
+              </div>
+            </details>
+          </div>
+          <div id="labFree" hidden>
+            <div
+              class="lab-flow"
+              role="group"
+              aria-label="Pasos del flujo de leads"
             >
-          </p>
+              <button
+                class="lab-node"
+                data-step="0"
+                data-lab-icon="Manual Trigger"
+              >
+                <span class="lab-node-icon" aria-hidden="true"></span>
+                <span
+                  ><strong>Entrada</strong><small id="labInputCount"></small
+                ></span>
+              </button>
+              <span class="lab-wire" aria-hidden="true">→</span>
+              <button
+                class="lab-node"
+                data-step="1"
+                data-lab-icon="Set / Edit Fields"
+              >
+                <span class="lab-node-icon" aria-hidden="true"></span>
+                <span
+                  ><strong>Edit Fields</strong><small id="labEditCount"></small
+                ></span>
+              </button>
+              <span class="lab-wire" aria-hidden="true">→</span>
+              <button
+                class="lab-node"
+                data-step="2"
+                data-lab-icon="IF"
+                aria-current="step"
+              >
+                <span class="lab-node-icon" aria-hidden="true"></span>
+                <span><strong>IF</strong><small id="labIfCount"></small></span>
+              </button>
+            </div>
+            <div class="lab-grid">
+              <div class="panel lab-editor">
+                <h3>Datos y regla</h3>
+                <div
+                  class="lab-samples actions"
+                  role="group"
+                  aria-label="Datos de ejemplo"
+                >
+                  <button class="small" data-sample="normal">3 leads</button>
+                  <button class="small" data-sample="missing">
+                    Datos incompletos
+                  </button>
+                  <button class="small" data-sample="empty">Sin items</button>
+                </div>
+                <div id="labLeads" class="lab-leads"></div>
+                <div class="actions">
+                  <button class="small" id="addLead">+ Agregar lead</button>
+                  <button class="small ghost" id="resetLab">Restablecer</button>
+                </div>
+                <div class="lab-rule" role="group" aria-label="Regla de IF">
+                  <label for="labOperator">Regla para el puntaje</label>
+                  <div>
+                    <select id="labOperator">
+                      <option value="gte">Mayor o igual (≥)</option>
+                      <option value="gt">Mayor que (&gt;)</option>
+                    </select>
+                    <label class="sr-only" for="threshold"
+                      >Puntaje mínimo</label
+                    >
+                    <input
+                      id="threshold"
+                      type="number"
+                      value="70"
+                      min="0"
+                      max="100"
+                      step="1"
+                      aria-describedby="labError"
+                    />
+                  </div>
+                  <p class="lab-rule-hint">
+                    Probá las dos reglas con un lead cuyo puntaje sea igual al
+                    mínimo.
+                  </p>
+                  <p id="labError" class="error" role="alert" hidden></p>
+                </div>
+              </div>
+              <div class="panel lab-inspector">
+                <h3 id="labStepTitle">Decisión del IF</h3>
+                <p id="labHelp" class="lab-help"></p>
+                <p id="labStatus" class="sr-only" role="status"></p>
+                <div id="labVisual"></div>
+              </div>
+            </div>
+            <details class="panel lab-technical" id="labTechnical">
+              <summary>Ver JSON y configuración de n8n</summary>
+              <div class="lab-technical-grid">
+                <div>
+                  <label for="labInput">Entrada en formato n8n</label>
+                  <textarea
+                    id="labInput"
+                    spellcheck="false"
+                    aria-describedby="inputHint labJsonError"
+                  ></textarea>
+                  <p class="muted" id="inputHint">
+                    Hasta 100 items. Cada item contiene un objeto
+                    <code>json</code>.
+                  </p>
+                  <button id="runLab" class="small">Aplicar JSON</button>
+                  <p id="labJsonError" class="error" role="alert" hidden></p>
+                </div>
+                <div>
+                  <p class="lab-code-label">Salida del paso seleccionado</p>
+                  <div class="code-box">
+                    <pre
+                      id="labOutput"
+                      aria-label="Resultado de la simulación"
+                    ></pre>
+                  </div>
+                  <div class="expression">
+                    <code id="labExpression"></code>
+                    <button
+                      class="small"
+                      id="copyExpression"
+                      aria-label="Copiar configuración del paso"
+                    >
+                      Copiar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <p class="lab-caption">
+              Simulación en el navegador con datos de ejemplo.
+              <a
+                href="https://docs.n8n.io/data/data-structure/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Cómo viajan los datos en n8n →</a
+              >
+            </p>
+          </div>
         </section>
         <section id="view-quiz" aria-labelledby="quizTitle" hidden>
           <div class="section-head">
             <div>
-              <span class="section-kicker">ENTENDER &gt; MEMORIZAR</span>
-              <h2 id="quizTitle" tabindex="-1">¿Qué harías en este caso?</h2>
+              <h2 id="quizTitle" tabindex="-1">¿Cuánto sabés de n8n?</h2>
               <p>
-                Decidí, comprobá y entendé el porqué. Podés volver a intentarlo.
+                Elegí un nivel, respondé diez situaciones y entregá el bloque
+                para ver tu puntaje y las explicaciones.
               </p>
             </div>
           </div>
+          <div
+            class="quiz-levels"
+            id="quizLevels"
+            role="group"
+            aria-label="Nivel del cuestionario"
+          ></div>
           <div class="quiz-layout">
             <div class="panel" id="quizPanel"></div>
             <aside class="panel quiz-side">
-              <span class="panel-title">TU SESIÓN DE PRÁCTICA</span>
-              <h3 id="quizSummary"></h3>
-              <div class="progress-track">
+              <h3 id="quizSummary" tabindex="-1" aria-live="polite"></h3>
+              <div class="progress-track" aria-hidden="true">
                 <div class="progress-fill" id="quizProgress"></div>
               </div>
-              <p>
-                Resolver un desafío suma progreso una sola vez. Si te equivocás,
-                leé la explicación y volvé a probar.
-              </p>
+              <p id="quizStatus"></p>
               <div
                 class="question-map"
                 id="questionMap"
                 role="group"
-                aria-label="Elegir desafío"
+                aria-label="Elegir pregunta"
               ></div>
+              <div class="actions quiz-actions">
+                <button class="primary small" id="submitQuiz" disabled>
+                  Entregar nivel
+                </button>
+                <button class="small" id="retryQuiz" hidden>
+                  Intentar de nuevo
+                </button>
+              </div>
             </aside>
           </div>
         </section>
@@ -5005,148 +5361,442 @@ management and policies by vote, contract, or otherwise. Control can be direct o
         integration: "var(--blue)",
         util: "var(--muted)",
       };
-      const questions = [
+      const quizLevels = [
         {
-          id: "items",
-          topic: "Datos",
-          q: "Un nodo recibe 3 items. ¿Qué representa $json.email en una expresión?",
-          options: [
-            "Los emails de todos los items juntos.",
-            "El email del item que se está procesando.",
-            "Siempre el email del primer item.",
+          id: "low",
+          name: "Bajo",
+          description: "Nodos, items y expresiones",
+          questions: [
+            {
+              id: "items",
+              topic: "Datos",
+              q: "Un nodo recibe 3 items. ¿Qué representa $json.email en una expresión?",
+              options: [
+                "Los emails de todos los items juntos.",
+                "El email del item que se está procesando.",
+                "Siempre el email del primer item.",
+              ],
+              answer: 1,
+              why: "$json accede al JSON del item actual. Para trabajar con todos los items en Code podés usar $input.all().",
+              node: "Code",
+              doc: "https://docs.n8n.io/data/data-structure/",
+            },
+            {
+              id: "trigger-manual",
+              topic: "Triggers",
+              q: "Querés armar y probar un flujo que se ejecute solo cuando hacés clic en Execute Workflow. ¿Cuál es el primer nodo adecuado?",
+              options: [
+                "Schedule Trigger con el workflow publicado.",
+                "Manual Trigger.",
+                "Respond to Webhook sin Webhook.",
+              ],
+              answer: 1,
+              why: "Manual Trigger inicia una ejecución desde el editor. Schedule Trigger espera el horario programado en un workflow publicado.",
+              node: "Manual Trigger",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.manualworkflowtrigger/",
+            },
+            {
+              id: "if",
+              topic: "Flujo",
+              q: "Querés separar leads con score ≥ 70 y conservar también los demás. ¿Qué nodo elegís?",
+              options: [
+                "IF: una salida true y otra false.",
+                "Filter: devuelve las dos ramas.",
+                "Aggregate: separa los puntajes.",
+              ],
+              answer: 0,
+              why: "IF separa los items según una condición. Filter conserva solo los que la cumplen; no genera una segunda salida para los descartados.",
+              node: "IF",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if/",
+            },
+            {
+              id: "filter-output",
+              topic: "Flujo",
+              q: "Filter recibe cuatro pedidos. Dos tienen total > 100 y dos tienen total ≤ 100. Configurás el filtro como total > 100. ¿Cuántos items recibe el siguiente nodo?",
+              options: [
+                "Cuatro con un campo nuevo que indica si pasan.",
+                "Dos, los que tienen total ≤ 100.",
+                "Dos, los que tienen total > 100.",
+              ],
+              answer: 2,
+              why: "Filter deja pasar únicamente los items que cumplen su condición. Para separar los cuatro items en dos salidas usarías IF.",
+              node: "Filter",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.filter/",
+            },
+            {
+              id: "email",
+              topic: "Expresiones",
+              q: 'email contiene " ANA@EJEMPLO.COM ". ¿Qué expresión lo convierte en "ana@ejemplo.com"?',
+              options: [
+                "{{ $json.email.toUpperCase() }}",
+                "{{ $json.email.length }}",
+                "{{ $json.email.trim().toLowerCase() }}",
+              ],
+              answer: 2,
+              why: "trim() quita espacios al principio y al final; toLowerCase() convierte a minúsculas. Si el campo puede faltar, necesitás un valor alternativo o una validación.",
+              node: "Set / Edit Fields",
+              doc: "https://docs.n8n.io/code/expressions/",
+            },
+            {
+              id: "webhook",
+              topic: "Triggers",
+              q: "Un servicio externo debe iniciar tu workflow al recibir un formulario. ¿Cuál es el punto de entrada adecuado?",
+              options: [
+                "Schedule Trigger cada segundo.",
+                "Webhook con el método y la autenticación adecuados.",
+                "Respond to Webhook como primer nodo.",
+              ],
+              answer: 1,
+              why: "Webhook recibe la petición entrante e inicia el flujo. Respond to Webhook personaliza la respuesta de un flujo que ya comenzó.",
+              node: "Webhook",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/",
+            },
+            {
+              id: "set-fields",
+              topic: "Datos",
+              q: "Un item tiene nombre, email y ciudad. En Edit Fields asignás solo email y activás Keep Only Set Fields. ¿Qué sale?",
+              options: [
+                "Un item con email solamente.",
+                "Un item con nombre, email y ciudad.",
+                "Un item por cada campo de entrada.",
+              ],
+              answer: 0,
+              why: "Keep Only Set Fields conserva los campos asignados en ese nodo. Para retener nombre y ciudad, incluí los campos originales en la salida.",
+              node: "Set / Edit Fields",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.set/",
+            },
+            {
+              id: "split",
+              topic: "Datos",
+              q: "Un solo item contiene un array de 20 productos. Necesitás un item por producto. ¿Qué usás?",
+              options: [
+                "Split Out sobre el campo del array.",
+                "Aggregate sobre todos los items.",
+                "Wait durante 20 segundos.",
+              ],
+              answer: 0,
+              why: "Split Out convierte los elementos de un array en items separados. Aggregate hace el recorrido inverso cuando agrupa varios items.",
+              node: "Split Out",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.splitout/",
+            },
+            {
+              id: "switch-routes",
+              topic: "Flujo",
+              q: "Un pedido puede estar pendiente, pagado o cancelado. Querés una salida por estado con reglas explícitas en un solo nodo. ¿Qué elegís?",
+              options: [
+                "Merge con un input por estado.",
+                "Switch con tres reglas.",
+                "IF con sus dos salidas estándar.",
+              ],
+              answer: 1,
+              why: "Switch admite varias salidas según reglas. IF tiene dos salidas estándar y Merge combina entradas.",
+              node: "Switch",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.switch/",
+            },
+            {
+              id: "credentials",
+              topic: "APIs",
+              q: "Vas a llamar una API que requiere una clave. ¿Dónde la configurás?",
+              options: [
+                "En un campo de texto que después compartís en el workflow.",
+                "En el nombre del nodo para encontrarla fácil.",
+                "En una credencial de n8n adecuada para esa API.",
+              ],
+              answer: 2,
+              why: "Las credenciales separan los datos de acceso de la lógica del flujo. Evitá incluir claves en ejemplos, capturas o JSON que compartas.",
+              node: "HTTP Request",
+              doc: "https://docs.n8n.io/credentials/",
+            },
           ],
-          answer: 1,
-          why: "$json accede al JSON del item actual. Para trabajar con todos los items en Code podés usar $input.all().",
-          node: "Code",
-          doc: "https://docs.n8n.io/data/data-structure/",
         },
         {
-          id: "if",
-          topic: "Flujo",
-          q: "Querés separar leads con score ≥ 70 y conservar también los demás. ¿Qué nodo elegís?",
-          options: [
-            "IF: una salida true y otra false.",
-            "Filter: devuelve las dos ramas.",
-            "Aggregate: separa los puntajes.",
+          id: "mid",
+          name: "Intermedio",
+          description: "Datos, ramas y ejecuciones",
+          questions: [
+            {
+              id: "empty",
+              topic: "Validación",
+              q: 'Un email puede ser null o no existir. ¿Qué hace {{ ($json.email ?? "").trim().toLowerCase() }}?',
+              options: [
+                "Inventa un email válido.",
+                "Elimina automáticamente el item.",
+                "Usa texto vacío si falta el email y luego normaliza el texto.",
+              ],
+              answer: 2,
+              why: "?? usa el valor alternativo para null o undefined. Evita ese error al llamar trim(), pero no valida que el email tenga un formato correcto ni cubre otros tipos de datos.",
+              node: "Set / Edit Fields",
+              doc: "https://docs.n8n.io/code/expressions/",
+            },
+            {
+              id: "if-equality",
+              topic: "Flujo",
+              q: "El IF numérico usa score > 70. Entran valores 69, 70 y 71. ¿Qué valores van a false?",
+              options: ["69 y 70.", "Solo 69.", "Solo 70."],
+              answer: 0,
+              why: "El operador > excluye el valor igual al umbral. Con ≥, solo 69 quedaría en false.",
+              node: "IF",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if/",
+            },
+            {
+              id: "pagination",
+              topic: "APIs",
+              q: "Una API devuelve 100 resultados y un cursor para la página siguiente. Necesitás todos los registros. ¿Qué falta?",
+              options: [
+                "Aumentar el tiempo de espera.",
+                "Configurar paginación siguiendo el cursor hasta el final.",
+                "Ejecutar una sola petición GET.",
+              ],
+              answer: 1,
+              why: "Una respuesta exitosa no significa que recibiste todos los datos. La paginación debe seguir el mecanismo de la API y tener una condición de finalización.",
+              node: "HTTP Request",
+              doc: "https://docs.n8n.io/code/cookbook/http-node/pagination/",
+            },
+            {
+              id: "merge-by-key",
+              topic: "Datos",
+              q: "Tenés clientes {id: 12}, {id: 7} y pedidos {clienteId: 7}, {clienteId: 12}. Querés unir cada registro con el ID correspondiente. ¿Qué modo de Merge usarías?",
+              options: [
+                "Append, porque ambos inputs tienen la misma cantidad de items.",
+                "Combine by Position, porque une por el orden de entrada.",
+                "Combine by Matching Fields, usando id y clienteId.",
+              ],
+              answer: 2,
+              why: "La posición no representa la identidad del cliente. Matching Fields relaciona por valores y evita cruzar registros solo porque llegaron en el mismo índice.",
+              node: "Merge",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.merge/",
+            },
+            {
+              id: "webhook-post-body",
+              topic: "Triggers",
+              q: 'Tu Webhook recibe un POST JSON cuya salida tiene body: { email: "ana@example.com" }. ¿Cómo leés el campo en el nodo siguiente?',
+              options: [
+                "{{ $json.email }}",
+                "{{ $json.body.email }}",
+                "{{ $json.query.email }}",
+              ],
+              answer: 1,
+              why: "La ruta de la expresión debe seguir la estructura observada en el item. En este ejemplo email está dentro de body.",
+              node: "Webhook",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/",
+            },
+            {
+              id: "errors",
+              topic: "Producción",
+              q: "Querés centralizar las alertas de workflows que fallan automáticamente. ¿Qué configurás?",
+              options: [
+                "Un workflow con Error Trigger asignado como error workflow.",
+                "Un Manual Trigger en cada workflow.",
+                "Un nodo que ignore todos los errores.",
+              ],
+              answer: 0,
+              why: "Un error workflow permite centralizar el manejo de fallos. Probalo con ejecuciones automáticas: Error Trigger no se dispara por una ejecución manual de prueba.",
+              node: "Error Trigger",
+              doc: "https://docs.n8n.io/flow-logic/error-handling/",
+            },
+            {
+              id: "edit-missing-score",
+              topic: "Datos",
+              q: "Edit Fields usa {{ $json.score ?? 0 }}. Recibe tres items con score 0, score null y score 42. ¿Qué puntajes devuelve en ese orden?",
+              options: ["0, 0, 42.", "null, 0, 42.", "0, null, 42."],
+              answer: 0,
+              why: "?? usa el valor alternativo para null o undefined. El 0 se conserva como valor válido.",
+              node: "Set / Edit Fields",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.set/",
+            },
+            {
+              id: "log-after-loop",
+              topic: "Flujo",
+              q: "Loop Over Items procesa 12 items en lotes de 4. Querés enviar un único resumen después de procesar todo. ¿En qué salida conectás el resumen?",
+              options: [
+                "En loop, después del nodo que trabaja cada lote.",
+                "En loop, antes del nodo que trabaja cada lote.",
+                "En done, agregando primero los datos en un solo item para el resumen.",
+              ],
+              answer: 2,
+              why: "loop se ejecuta por lote. done se activa al terminar y puede entregar varios items. Agregarlos en uno evita que un nodo posterior envíe un mensaje por item.",
+              node: "Loop Over Items",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.splitinbatches/",
+            },
+            {
+              id: "schedule-timezone",
+              topic: "Triggers",
+              q: "El reporte debe salir todos los días a las 09:00 de Buenos Aires. La instancia está en UTC. ¿Qué revisarías primero?",
+              options: [
+                "La zona horaria del workflow y su horario publicado.",
+                "El orden de conexiones entre Schedule Trigger y Edit Fields.",
+                "La zona horaria de la computadora desde la que abrís n8n.",
+              ],
+              answer: 0,
+              why: "Schedule Trigger usa la zona del workflow, o la de la instancia si el workflow no tiene una propia. La computadora del navegador no controla la ejecución programada.",
+              node: "Schedule Trigger",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/",
+            },
+            {
+              id: "code-all-items",
+              topic: "Datos",
+              q: "Un Code recibe 8 items. Querés sumar todos sus importes y devolver un único item con el total. ¿Cómo lo configurarías?",
+              options: [
+                "Run Once for Each Item y sumar $json.importe dentro de cada ejecución.",
+                "Run Once for All Items, leer $input.all() y devolver un item de resumen.",
+                "Run Once for All Items y devolver los ocho items sin agrupar.",
+              ],
+              answer: 1,
+              why: "El modo All Items permite calcular un total sobre la colección completa. La forma de la salida también importa: devolvé un array con un solo item de resumen.",
+              node: "Code",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.code/",
+            },
           ],
-          answer: 0,
-          why: "IF separa los items según una condición. Filter conserva solo los que la cumplen; no genera una segunda salida para los descartados.",
-          node: "IF",
-          doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if/",
         },
         {
-          id: "email",
-          topic: "Expresiones",
-          q: 'email contiene " ANA@EJEMPLO.COM ". ¿Qué expresión lo convierte en "ana@ejemplo.com"?',
-          options: [
-            "{{ $json.email.toUpperCase() }}",
-            "{{ $json.email.length }}",
-            "{{ $json.email.trim().toLowerCase() }}",
+          id: "high",
+          name: "Alto",
+          description: "Volumen, errores y recuperación",
+          questions: [
+            {
+              id: "idempotency",
+              topic: "Producción",
+              q: "Tu webhook recibe dos veces el mismo evento de pago. ¿Cómo evitás procesarlo dos veces?",
+              options: [
+                "Usando un nombre distinto para cada nodo.",
+                "Guardando el ID del evento con unicidad y verificando si ya fue procesado.",
+                "Añadiendo un Wait de cinco segundos.",
+              ],
+              answer: 1,
+              why: "Diseñá el flujo para que repetir un evento no duplique efectos. Una restricción única y un registro persistente del estado ayudan incluso con llamadas concurrentes; una espera no evita duplicados.",
+              node: "Webhook",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/",
+            },
+            {
+              id: "paging-before-batch",
+              topic: "Volumen",
+              q: "Una consulta trae un millón de filas en el primer nodo. Agregás Loop Over Items de 500 filas después. ¿Qué problema sigue presente?",
+              options: [
+                "El primer nodo todavía tiene que recibir el millón de filas.",
+                "El nodo SQL devuelve 500 filas a partir del momento en que conectás el loop.",
+                "El loop deja de emitir la salida done por tener más de un lote.",
+              ],
+              answer: 0,
+              why: "El loop divide los items que ya llegaron. Aplicá filtros y paginación en la fuente para acotar la lectura inicial, además del procesamiento posterior.",
+              node: "Loop Over Items",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.splitinbatches/",
+            },
+            {
+              id: "write-timeout",
+              topic: "Confiabilidad",
+              q: "Google Sheets devuelve timeout al ejecutar Append Row. No tenés confirmación de si se añadió la fila. ¿Cómo reintentás?",
+              options: [
+                "Reenviás Append de inmediato porque el timeout garantiza que no se escribió.",
+                "Cambiás el ID del pedido antes de volver a escribir.",
+                "Buscás la clave única del pedido en destino y conciliás antes de repetir el Append.",
+              ],
+              answer: 2,
+              why: "El cliente puede haber perdido la respuesta después de que el servicio escribió. Una clave estable permite verificar la operación y evitar filas duplicadas.",
+              node: "Google Sheets",
+              doc: "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/",
+            },
+            {
+              id: "parent-time-budget",
+              topic: "Subworkflows",
+              q: "El workflow padre espera 40 subworkflows en serie. Cada hijo demora 8 segundos. El padre tiene un presupuesto total de 300 segundos. ¿Qué esperás?",
+              options: [
+                "Cabe en el presupuesto porque cada hijo usa menos de 300 segundos.",
+                "El trabajo suma al menos 320 segundos. Hay que reducir trabajo por ejecución o reanudar desde un checkpoint.",
+                "El padre termina al primer hijo porque se usa una ejecución por lote.",
+              ],
+              answer: 1,
+              why: "Esperar cada hijo consume tiempo dentro del presupuesto del padre. El cálculo base es 40 × 8 = 320 segundos, antes de pausas, reintentos y coordinación.",
+              node: "Execute Workflow",
+              doc: "https://docs.n8n.io/flow-logic/subworkflows/",
+            },
+            {
+              id: "drive-create-race",
+              topic: "Concurrencia",
+              q: "Dos ejecuciones buscan al mismo tiempo la carpeta de octubre. Ambas reciben cero coincidencias. ¿Qué riesgo hay y cómo lo reducís?",
+              options: [
+                "Pueden crear dos carpetas. Serializá la búsqueda y creación por proceso y período, o usá un bloqueo persistente.",
+                "Drive conserva solo una carpeta porque el nombre actúa como clave única.",
+                "El riesgo desaparece si cada ejecución llama a su propio nodo IF.",
+              ],
+              answer: 0,
+              why: "La búsqueda y la creación son operaciones separadas. Dos ejecuciones pueden tomar la misma decisión con el mismo estado. El control debe cubrir el tramo completo.",
+              node: "Google Drive",
+              doc: "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googledrive/",
+            },
+            {
+              id: "cursor-complete",
+              topic: "Volumen",
+              q: "Una respuesta de BigQuery tiene jobComplete: true, 12 filas y pageToken. Pediste hasta 100 filas por página. ¿Podés cerrar el proceso?",
+              options: [
+                "Sí, porque jobComplete indica que ya consumiste todas las páginas.",
+                "Sí, porque la página tiene menos de 100 filas.",
+                "Todavía falta seguir pageToken. jobComplete indica que terminó la consulta, no que ya recorriste todos sus resultados.",
+              ],
+              answer: 2,
+              why: "El cursor indica que hay otra página, incluso si la respuesta trae menos filas de las solicitadas. Verificá cada página antes de marcar el reporte como completo.",
+              node: "Google BigQuery",
+              doc: "https://cloud.google.com/bigquery/docs/paging-results",
+            },
+            {
+              id: "retry-rate-limit",
+              topic: "Confiabilidad",
+              q: "Una API devuelve 429 y da Retry-After. Varias ejecuciones comparten la misma cuota. ¿Cuál es la reacción más razonable?",
+              options: [
+                "Reintentar todos los pedidos inmediatamente para mantener el tiempo.",
+                "Reducir concurrencia, respetar Retry-After y acotar los reintentos.",
+                "Aumentar la concurrencia mientras cada petición tarda menos.",
+              ],
+              answer: 1,
+              why: "429 indica que se alcanzó una cuota de solicitudes. Espaciar los intentos y limitar cuántos se ejecutan juntos reduce la presión sobre la API.",
+              node: "HTTP Request",
+              doc: "https://docs.n8n.io/integrations/builtin/rate-limits/",
+            },
+            {
+              id: "checkpoint-order",
+              topic: "Confiabilidad",
+              q: "Un subworkflow guarda el cursor de la página siguiente antes de escribir la página actual. Se cae justo entre ambas operaciones. ¿Qué pasa al reanudar?",
+              options: [
+                "Puede saltar filas. El cursor debe avanzar después de verificar la escritura de la página y registrar su estado.",
+                "El cursor queda automáticamente vinculado a la escritura de Sheets.",
+                "La API reenvía la página anterior porque el padre todavía no terminó.",
+              ],
+              answer: 0,
+              why: "El cursor indica desde dónde seguís. Si se guarda por adelantado, al retomar podés omitir una página pendiente. Registrá la escritura por una clave estable y conciliá antes de avanzar.",
+              node: "Execute Workflow",
+              doc: "https://docs.n8n.io/flow-logic/subworkflows/",
+            },
+            {
+              id: "parallel-handoff",
+              topic: "Subworkflows",
+              q: "El padre usa Execute Sub-workflow sin esperar a los hijos. Ya lanzó diez lotes. ¿Cuándo conviene enviar el correo de éxito?",
+              options: [
+                "Al terminar el nodo que lanzó todos los lotes.",
+                "Apenas uno de los hijos confirme escritura.",
+                "Cuando un coordinador comprueba todos los resultados confirmados del run y que no quedan lotes pendientes.",
+              ],
+              answer: 2,
+              why: "Lanzar una ejecución indica que se programó el trabajo. Para informar éxito necesitás verificar la finalización y la escritura de cada lote.",
+              node: "Execute Workflow",
+              doc: "https://docs.n8n.io/flow-logic/subworkflows/",
+            },
+            {
+              id: "count-vs-ids",
+              topic: "Validación",
+              q: "El reporte esperaba las filas con claves A, B y C. Leés tres filas, con claves A, A y C. ¿Por qué falla la verificación?",
+              options: [
+                "Solo fallaría si el total de importes fuera distinto.",
+                "Hay un duplicado y falta B, aunque la cantidad coincida.",
+                "El problema se resuelve ordenando las filas antes de contar.",
+              ],
+              answer: 1,
+              why: "Conciliá claves y duplicados además de cantidad y totales. El conteo por sí solo no distingue una fila faltante de una duplicada.",
+              node: "Remove Duplicates",
+              doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.removeduplicates/",
+            },
           ],
-          answer: 2,
-          why: "trim() quita espacios al principio y al final; toLowerCase() convierte a minúsculas. Si el campo puede faltar, necesitás un valor alternativo o una validación.",
-          node: "Set / Edit Fields",
-          doc: "https://docs.n8n.io/code/expressions/",
-        },
-        {
-          id: "webhook",
-          topic: "Triggers",
-          q: "Un servicio externo debe iniciar tu workflow al recibir un formulario. ¿Cuál es el punto de entrada adecuado?",
-          options: [
-            "Schedule Trigger cada segundo.",
-            "Webhook con el método y la autenticación adecuados.",
-            "Respond to Webhook como primer nodo.",
-          ],
-          answer: 1,
-          why: "Webhook recibe la petición entrante e inicia el flujo. Respond to Webhook personaliza la respuesta de un flujo que ya comenzó.",
-          node: "Webhook",
-          doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/",
-        },
-        {
-          id: "credentials",
-          topic: "APIs",
-          q: "Vas a llamar una API que requiere una clave. ¿Dónde la configurás?",
-          options: [
-            "En un campo de texto que después compartís en el workflow.",
-            "En el nombre del nodo para encontrarla fácil.",
-            "En una credencial de n8n adecuada para esa API.",
-          ],
-          answer: 2,
-          why: "Las credenciales separan los datos de acceso de la lógica del flujo. Evitá incluir claves en ejemplos, capturas o JSON que compartas.",
-          node: "HTTP Request",
-          doc: "https://docs.n8n.io/credentials/",
-        },
-        {
-          id: "split",
-          topic: "Datos",
-          q: "Un solo item contiene un array de 20 productos. Necesitás un item por producto. ¿Qué usás?",
-          options: [
-            "Split Out sobre el campo del array.",
-            "Aggregate sobre todos los items.",
-            "Wait durante 20 segundos.",
-          ],
-          answer: 0,
-          why: "Split Out convierte los elementos de un array en items separados. Aggregate hace el recorrido inverso cuando agrupa varios items.",
-          node: "Split Out",
-          doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.splitout/",
-        },
-        {
-          id: "pagination",
-          topic: "APIs",
-          q: "Una API devuelve 100 resultados y un cursor para la página siguiente. Necesitás todos los registros. ¿Qué falta?",
-          options: [
-            "Aumentar el tiempo de espera.",
-            "Configurar paginación siguiendo el cursor hasta el final.",
-            "Ejecutar una sola petición GET.",
-          ],
-          answer: 1,
-          why: "Una respuesta exitosa no significa que recibiste todos los datos. La paginación debe seguir el mecanismo de la API y tener una condición de finalización.",
-          node: "HTTP Request",
-          doc: "https://docs.n8n.io/code/cookbook/http-node/pagination/",
-        },
-        {
-          id: "empty",
-          topic: "Validación",
-          q: 'Un email puede ser null o no existir. ¿Qué hace {{ ($json.email ?? "").trim().toLowerCase() }}?',
-          options: [
-            "Inventa un email válido.",
-            "Elimina automáticamente el item.",
-            "Usa texto vacío si falta el email y luego normaliza el texto.",
-          ],
-          answer: 2,
-          why: "?? usa el valor alternativo para null o undefined. Evita ese error al llamar trim(), pero no valida que el email tenga un formato correcto ni cubre otros tipos de datos.",
-          node: "Set / Edit Fields",
-          doc: "https://docs.n8n.io/code/expressions/",
-        },
-        {
-          id: "errors",
-          topic: "Producción",
-          q: "Querés centralizar las alertas de workflows que fallan automáticamente. ¿Qué configurás?",
-          options: [
-            "Un workflow con Error Trigger asignado como error workflow.",
-            "Un Manual Trigger en cada workflow.",
-            "Un nodo que ignore todos los errores.",
-          ],
-          answer: 0,
-          why: "Un error workflow permite centralizar el manejo de fallos. Probalo con ejecuciones automáticas: Error Trigger no se dispara por una ejecución manual de prueba.",
-          node: "Error Trigger",
-          doc: "https://docs.n8n.io/flow-logic/error-handling/",
-        },
-        {
-          id: "idempotency",
-          topic: "Producción",
-          q: "Tu webhook recibe dos veces el mismo evento de pago. ¿Cómo evitás procesarlo dos veces?",
-          options: [
-            "Usando un nombre distinto para cada nodo.",
-            "Guardando el ID del evento con unicidad y verificando si ya fue procesado.",
-            "Añadiendo un Wait de cinco segundos.",
-          ],
-          answer: 1,
-          why: "Diseñá el flujo para que repetir un evento no duplique efectos. Una restricción única y un registro persistente del estado ayudan incluso con llamadas concurrentes; una espera no evita duplicados.",
-          node: "Webhook",
-          doc: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/",
         },
       ];
+      const questions = quizLevels.flatMap((level) => level.questions);
       const businessExamples = [
         {
           id: "pedidos",
@@ -7270,12 +7920,12 @@ management and policies by vote, contract, or otherwise. Control can be direct o
       businessExamples.push(buildMonthlyExample(monthlyScenario), chunkExample);
 
       const stateKey = "automationhub.n8n.learning.v1";
-      let state = { favorites: [], mastered: [], solved: [] };
+      let state = { favorites: [], mastered: [], solved: [], attempts: {} };
       const validNames = new Set(nodes.map((n) => n.name));
       try {
         const saved = JSON.parse(localStorage.getItem(stateKey));
         if (saved && typeof saved === "object") {
-          for (const key of Object.keys(state)) {
+          for (const key of ["favorites", "mastered", "solved"]) {
             const allowed =
               key === "solved"
                 ? new Set(questions.map((q) => q.id))
@@ -7290,6 +7940,7 @@ management and policies by vote, contract, or otherwise. Control can be direct o
                 ]
               : [];
           }
+          state.attempts = readQuizAttempts(saved.attempts);
           // Preserve old route progress on save, even though the route is no longer displayed.
           if (Array.isArray(saved.tasks)) state.tasks = saved.tasks;
         }
@@ -7310,10 +7961,6 @@ management and policies by vote, contract, or otherwise. Control can be direct o
         $("masteredCount").textContent = state.mastered.length;
         $("quizCount").textContent =
           `${state.solved.length}/${questions.length}`;
-        $("quizSummary").textContent =
-          `${state.solved.length} de ${questions.length} resueltos`;
-        $("quizProgress").style.width =
-          `${(state.solved.length / questions.length) * 100}%`;
       }
       let toastTimer;
       function toast(message) {
@@ -7690,6 +8337,68 @@ management and policies by vote, contract, or otherwise. Control can be direct o
         return '<span class="lab-value">' + label + " " + change + "</span>";
       }
 
+      function leadRows(input, output) {
+        return output.map((item, index) => ({
+          source: input[index],
+          item,
+          index,
+        }));
+      }
+
+      function partitionLeads(rows, threshold, inclusive) {
+        const branches = { true: [], false: [] };
+        for (const row of rows) {
+          const score = row.item.json.score;
+          const passes = inclusive ? score >= threshold : score > threshold;
+          branches[passes].push(row);
+        }
+        return branches;
+      }
+
+      function renderLeadBranches(
+        branches,
+        threshold,
+        operator,
+        scope = "lab",
+      ) {
+        const labels =
+          scope === "mission"
+            ? ["true · Ventas", "false · Revisión"]
+            : ["true · Pasa", "false · No pasa"];
+        return (
+          '<div class="lab-branches">' +
+          [true, false]
+            .map((passed, index) => {
+              const branch = branches[passed];
+              const items = leadList(
+                branch,
+                (_, item) =>
+                  '<span class="lab-decision">' +
+                  escapeHTML(item.score + " " + operator + " " + threshold) +
+                  (passed ? " · cumple" : " · no cumple") +
+                  "</span>",
+              );
+              return (
+                '<section class="lab-branch' +
+                (passed ? "" : " is-false") +
+                '" data-' +
+                scope +
+                '-branch="' +
+                passed +
+                '"><h4>' +
+                labels[index] +
+                " (" +
+                branch.length +
+                ")</h4>" +
+                items +
+                "</section>"
+              );
+            })
+            .join("") +
+          "</div>"
+        );
+      }
+
       function renderLab() {
         const thresholdInput = $("threshold");
         const threshold = thresholdInput.valueAsNumber;
@@ -7705,20 +8414,12 @@ management and policies by vote, contract, or otherwise. Control can be direct o
             score: item.json.score ?? 0,
           },
         }));
-        const rows = transformed.map((item, index) => ({
-          source: labItems[index],
-          item,
-          index,
-        }));
-        const accepted = [];
-        const rejected = [];
-        if (validRule && !invalidScore) {
-          for (const row of rows) {
-            const score = row.item.json.score;
-            const passes = inclusive ? score >= threshold : score > threshold;
-            (passes ? accepted : rejected).push(row);
-          }
-        }
+        const rows = leadRows(labItems, transformed);
+        const branches =
+          validRule && !invalidScore
+            ? partitionLeads(rows, threshold, inclusive)
+            : { true: [], false: [] };
+        const { true: accepted, false: rejected } = branches;
         const error = invalidScore
           ? "Ingresá un puntaje numérico o dejá el campo vacío."
           : !validRule
@@ -7780,38 +8481,11 @@ management and policies by vote, contract, or otherwise. Control can be direct o
           $("labVisual").innerHTML =
             '<p class="lab-empty">Corregí el puntaje para ver las dos ramas.</p>';
         } else {
-          $("labVisual").innerHTML =
-            '<div class="lab-branches">' +
-            [
-              [true, accepted],
-              [false, rejected],
-            ]
-              .map(
-                ([passed, branch]) =>
-                  '<section class="lab-branch' +
-                  (passed ? "" : " is-false") +
-                  '" data-lab-branch="' +
-                  passed +
-                  '">' +
-                  "<h4>" +
-                  (passed ? "true · Pasa" : "false · No pasa") +
-                  " (" +
-                  branch.length +
-                  ")</h4>" +
-                  leadList(
-                    branch,
-                    (_, item) =>
-                      '<span class="lab-decision">' +
-                      escapeHTML(
-                        item.score + " " + operator + " " + threshold,
-                      ) +
-                      (passed ? " · cumple" : " · no cumple") +
-                      "</span>",
-                  ) +
-                  "</section>",
-              )
-              .join("") +
-            "</div>";
+          $("labVisual").innerHTML = renderLeadBranches(
+            branches,
+            threshold,
+            operator,
+          );
           output = {
             true: accepted.map(({ item }) => item),
             false: rejected.map(({ item }) => item),
@@ -7933,75 +8607,527 @@ management and policies by vote, contract, or otherwise. Control can be direct o
           toast("Seleccionado. Usá Ctrl+C o ⌘C para copiar.");
         }
       });
-      let questionIndex = 0,
-        answered = null;
-      function renderQuestion() {
-        const q = questions[questionIndex];
-        $("quizPanel").innerHTML =
-          `<p class="question-number">DESAFÍO ${String(questionIndex + 1).padStart(2, "0")} / ${questions.length} · ${escapeHTML(q.topic).toUpperCase()}${state.solved.includes(q.id) ? " · ✓ RESUELTO" : ""}</p><h3 class="question-title">${escapeHTML(q.q)}</h3><div class="answers">${q.options.map((option, i) => `<button class="answer" data-answer="${i}"><span aria-hidden="true">${"ABC"[i]}</span>${escapeHTML(option)}</button>`).join("")}</div><div id="quizFeedback" class="feedback" role="status" hidden></div>`;
-        renderQuestionMap();
+      const missionChoices = [
+        {
+          name: "IF",
+          explanation:
+            "IF conserva los items en dos ramas. Ahora elegí qué dato querés comparar.",
+        },
+        {
+          name: "Filter",
+          explanation:
+            "Filter dejaría pasar los que cumplen y descartaría los demás. Buscá un nodo con ramas true y false.",
+        },
+        {
+          name: "Set / Edit Fields",
+          explanation:
+            "Edit Fields cambia campos del item. Para tomar una decisión necesitás un nodo que separe los resultados.",
+        },
+      ];
+      const missionItems = samples.normal.map(({ json: { name, score } }) => ({
+        json: { name, score },
+      }));
+      const missionGoal = 70;
+      const missionConfiguration = $("missionConfig");
+
+      function setLabMode(mode) {
+        $("labMission").hidden = mode !== "mission";
+        $("labFree").hidden = mode !== "free";
+        document.querySelectorAll("[data-lab-mode]").forEach((button) => {
+          button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.labMode === mode),
+          );
+        });
       }
-      function renderQuestionMap() {
-        $("questionMap").innerHTML = questions
-          .map(
-            (q, i) =>
-              `<button class="${state.solved.includes(q.id) ? "done" : ""}" data-question="${i}" aria-current="${questionIndex === i}" aria-label="Desafío ${i + 1}${state.solved.includes(q.id) ? ", resuelto" : ""}">${i + 1}${state.solved.includes(q.id) ? " ✓" : ""}</button>`,
+
+      document
+        .querySelectorAll("[data-lab-mode]")
+        .forEach((button) =>
+          button.addEventListener("click", () =>
+            setLabMode(button.dataset.labMode),
+          ),
+        );
+
+      $("missionLeads").innerHTML = missionItems
+        .map(
+          ({ json: item }) =>
+            "<li><strong>" +
+            escapeHTML(item.name) +
+            "</strong><span>" +
+            item.score +
+            " puntos</span></li>",
+        )
+        .join("");
+      $("missionNodes").innerHTML = missionChoices
+        .map(
+          ({ name }, index) =>
+            '<button type="button" data-mission-node="' +
+            index +
+            '" aria-pressed="false">' +
+            nodeIcon(name) +
+            escapeHTML(nodeLabel(name)) +
+            "</button>",
+        )
+        .join("");
+      $("missionInput").textContent = JSON.stringify(missionItems, null, 2);
+
+      function showMissionResult(
+        message,
+        complete = false,
+        branches = null,
+        config = null,
+      ) {
+        $("missionResult").textContent = message;
+        $("missionResult").dataset.complete = String(complete);
+        $("missionTransfer").hidden = !complete;
+        $("missionBranches").innerHTML = branches
+          ? renderLeadBranches(
+              branches,
+              config.valor,
+              config.operador === "is greater than" ? ">" : "≥",
+              "mission",
+            )
+          : "";
+        $("missionOutput").textContent = config
+          ? JSON.stringify(
+              {
+                condicion: config,
+                salidas: {
+                  true: branches.true.map(({ item }) => item),
+                  false: branches.false.map(({ item }) => item),
+                },
+              },
+              null,
+              2,
+            )
+          : "Ejecutá la regla para inspeccionar su configuración y sus salidas.";
+      }
+      showMissionResult(
+        "Elegí un nodo y ejecutá una regla para ver las dos ramas.",
+      );
+
+      $("missionNodes").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-mission-node]");
+        if (!button) return;
+        const choice = missionChoices[Number(button.dataset.missionNode)];
+        const isIf = choice.name === "IF";
+        $("missionNodes")
+          .querySelectorAll("button")
+          .forEach((option) => {
+            option.setAttribute("aria-pressed", String(option === button));
+          });
+        $("missionNodeFeedback").textContent = choice.explanation;
+        $("missionNodeFeedback").hidden = false;
+        missionConfiguration.hidden = !isIf;
+        $("missionPrediction").hidden = !isIf;
+        showMissionResult(
+          isIf
+            ? "Configurá una regla y probala con los tres leads."
+            : "Volvé a elegir un nodo con dos salidas.",
+        );
+      });
+      missionConfiguration.addEventListener("input", () => {
+        if ($("missionBranches").hasChildNodes())
+          showMissionResult(
+            "Volvé a ejecutar para actualizar las ramas y comprobar tu predicción.",
+          );
+      });
+      missionConfiguration.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const field = $("missionField").value;
+        const type = $("missionType").value;
+        const operator = $("missionOperator").value;
+        const minimum = $("missionThreshold").valueAsNumber;
+        if (field !== "score") {
+          showMissionResult(
+            "Elegiste " +
+              field +
+              ". Buscá el campo que contiene los puntos de cada lead.",
+          );
+          return;
+        }
+        if (type !== "number") {
+          showMissionResult(
+            "Los puntajes entran como números. Elegí Number para compararlos como cantidades.",
+          );
+          return;
+        }
+
+        const branches = partitionLeads(
+          leadRows(missionItems, missionItems),
+          minimum,
+          operator === "gte",
+        );
+        const complete = operator === "gte" && minimum === missionGoal;
+        const passesBoundary = branches.true.some(
+          ({ item }) => item.json.score === missionGoal,
+        );
+        const prediction = $("missionExpected").value;
+        const predictionFeedback = prediction
+          ? " Tu predicción para Carla " +
+            (prediction === String(passesBoundary)
+              ? "coincidió"
+              : "no coincidió") +
+            " con la ejecución."
+          : "";
+        let feedback;
+        if (complete) {
+          feedback =
+            "Misión resuelta. Carla va a true porque 70 es igual al mínimo y tu regla incluye la igualdad.";
+        } else if (minimum !== missionGoal) {
+          feedback =
+            "Tu regla usa " +
+            minimum +
+            " como mínimo. El negocio pide 70. Corregí el valor y volvé a ejecutar.";
+        } else {
+          feedback =
+            "Con > 70, Carla queda en false. La consigna dice «70 o más». Probá un operador que incluya el valor 70.";
+        }
+        showMissionResult(feedback + predictionFeedback, complete, branches, {
+          campo: "{{ $json.score }}",
+          tipo: "Number",
+          operador:
+            operator === "gte"
+              ? "is greater than or equal to"
+              : "is greater than",
+          valor: minimum,
+        });
+        $("missionResult").focus();
+      });
+
+      $("resetMission").addEventListener("click", () => {
+        missionConfiguration.reset();
+        $("missionExpected").value = "";
+        missionConfiguration.querySelector("details").open = false;
+        missionConfiguration.hidden = true;
+        $("missionPrediction").hidden = true;
+        $("missionNodeFeedback").hidden = true;
+        $("missionNodes")
+          .querySelectorAll("button")
+          .forEach((button) => button.setAttribute("aria-pressed", "false"));
+        showMissionResult(
+          "Elegí un nodo y ejecutá una regla para ver las dos ramas.",
+        );
+        $("missionNodes").querySelector("button").focus();
+      });
+
+      const workflowStarter = {
+        name: "Misión n8n · Separar leads para ventas",
+        nodes: [
+          {
+            id: "0b6f0f62-6f38-4062-9b3f-ef2d38cd85a6",
+            name: "Manual Trigger",
+            type: "n8n-nodes-base.manualTrigger",
+            typeVersion: 1,
+            position: [0, 0],
+            parameters: {},
+          },
+          {
+            id: "389c0c2d-97a8-4b55-b954-cc7130856a1b",
+            name: "Leads de prueba",
+            type: "n8n-nodes-base.code",
+            typeVersion: 2,
+            position: [240, 0],
+            parameters: {
+              mode: "runOnceForAllItems",
+              language: "javaScript",
+              jsCode: "return " + JSON.stringify(missionItems, null, 2) + ";",
+            },
+          },
+        ],
+        connections: {
+          "Manual Trigger": {
+            main: [[{ node: "Leads de prueba", type: "main", index: 0 }]],
+          },
+        },
+        settings: { executionOrder: "v1" },
+        active: false,
+      };
+      $("missionDownload").href =
+        "data:application/json;charset=utf-8," +
+        encodeURIComponent(JSON.stringify(workflowStarter, null, 2));
+
+      const emptyQuizAttempt = (level) => ({
+        picks: level.questions.map(() => null),
+        submitted: false,
+      });
+
+      function readQuizAttempts(saved) {
+        const attempts = {};
+        for (const level of quizLevels) {
+          const attempt = saved?.[level.id];
+          if (
+            !Array.isArray(attempt?.picks) ||
+            attempt.picks.length !== level.questions.length
           )
+            continue;
+          const picks = attempt.picks.map((pick, index) =>
+            Number.isInteger(pick) &&
+            pick >= 0 &&
+            pick < level.questions[index].options.length
+              ? pick
+              : null,
+          );
+          attempts[level.id] = {
+            picks,
+            submitted:
+              attempt.submitted === true &&
+              picks.every((pick) => pick !== null),
+          };
+        }
+        return attempts;
+      }
+
+      let quizLevel = quizLevels[0];
+      const quizPositions = {};
+      const quizAttempt = () =>
+        state.attempts[quizLevel.id] || emptyQuizAttempt(quizLevel);
+      const quizPosition = (attempt) =>
+        quizPositions[quizLevel.id] ?? Math.max(0, attempt.picks.indexOf(null));
+
+      function quizScore(level, attempt) {
+        return level.questions.filter(
+          (question, index) => attempt.picks[index] === question.answer,
+        ).length;
+      }
+
+      function renderQuizLevels() {
+        $("quizLevels").innerHTML = quizLevels
+          .map((level) => {
+            const attempt = state.attempts[level.id];
+            const answered =
+              attempt?.picks.filter((pick) => pick !== null).length ?? 0;
+            const score = attempt?.submitted
+              ? quizScore(level, attempt) + " de 10 correctas"
+              : answered
+                ? answered + " de 10 respondidas"
+                : "10 preguntas";
+            return (
+              '<button class="quiz-level" data-quiz-level="' +
+              level.id +
+              '" aria-pressed="' +
+              (level === quizLevel) +
+              '">' +
+              "<strong>Nivel " +
+              level.name.toLowerCase() +
+              "</strong><span>" +
+              level.description +
+              "</span><small>" +
+              score +
+              "</small></button>"
+            );
+          })
           .join("");
       }
-      $("quizPanel").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-answer]");
-        if (btn && answered === null) {
-          answered = Number(btn.dataset.answer);
-          const q = questions[questionIndex],
-            correct = answered === q.answer;
-          if (correct && !state.solved.includes(q.id)) {
-            state.solved.push(q.id);
-            saveState();
-          }
+
+      function renderQuestion() {
+        const attempt = quizAttempt();
+        const index = quizPosition(attempt);
+        const question = quizLevel.questions[index];
+        const pick = attempt.picks[index];
+        const answeredCount = attempt.picks.filter(
+          (value) => value !== null,
+        ).length;
+        const submitted = attempt.submitted;
+        const score = submitted ? quizScore(quizLevel, attempt) : null;
+        const options = question.options
+          .map((option, optionIndex) => {
+            const selected = pick === optionIndex;
+            let resultClass = "";
+            let status = "";
+            if (submitted && optionIndex === question.answer) {
+              resultClass = " correct";
+              status = selected
+                ? " · Tu respuesta, correcta"
+                : " · Respuesta correcta";
+            } else if (submitted && selected) {
+              resultClass = " incorrect";
+              status = " · Tu respuesta";
+            }
+            return (
+              '<button class="answer' +
+              resultClass +
+              '" data-answer="' +
+              optionIndex +
+              '" aria-pressed="' +
+              selected +
+              '"' +
+              (submitted ? " disabled" : "") +
+              '><span aria-hidden="true">' +
+              "ABC"[optionIndex] +
+              "</span><strong>" +
+              escapeHTML(option) +
+              "</strong>" +
+              (status ? "<small>" + status + "</small>" : "") +
+              "</button>"
+            );
+          })
+          .join("");
+        const feedback = submitted
+          ? '<div class="feedback" id="quizFeedback"><strong>' +
+            (pick === question.answer ? "Correcto" : "Revisá esta respuesta") +
+            "</strong><p>" +
+            escapeHTML(question.why) +
+            '</p><div class="actions"><button class="small" id="quizNode">Ver ' +
+            escapeHTML(question.node) +
+            '</button><a href="' +
+            question.doc +
+            '" target="_blank" rel="noopener noreferrer">Documentación →</a></div></div>'
+          : "";
+        $("quizPanel").innerHTML =
+          '<p class="question-number">PREGUNTA ' +
+          (index + 1) +
+          " DE 10 · " +
+          escapeHTML(question.topic.toUpperCase()) +
+          "</p>" +
+          '<h3 class="question-title" id="currentQuestion" tabindex="-1">' +
+          escapeHTML(question.q) +
+          "</h3>" +
+          '<div class="answers" role="group" aria-labelledby="currentQuestion">' +
+          options +
+          "</div>" +
+          feedback +
+          '<div class="actions quiz-actions">' +
+          '<button class="small" id="quizPrev"' +
+          (index === 0 ? " disabled" : "") +
+          ">← Anterior</button>" +
+          '<button class="small" id="quizNext"' +
+          (index === quizLevel.questions.length - 1 ? " disabled" : "") +
+          ">Siguiente →</button></div>";
+        $("quizSummary").textContent = submitted
+          ? score + "/10 correctas"
+          : answeredCount + "/10 respondidas";
+        $("quizProgress").style.width =
+          (submitted ? score : answeredCount) * 10 + "%";
+        $("quizStatus").textContent = submitted
+          ? "Elegí una pregunta para revisar su explicación."
+          : "Podés cambiar tus respuestas antes de entregar.";
+        $("submitQuiz").hidden = submitted;
+        $("submitQuiz").disabled = answeredCount !== quizLevel.questions.length;
+        $("retryQuiz").hidden = !submitted;
+        $("questionMap").innerHTML = quizLevel.questions
+          .map((item, itemIndex) => {
+            const answered = attempt.picks[itemIndex] !== null;
+            const correct =
+              submitted && attempt.picks[itemIndex] === item.answer;
+            const status = submitted
+              ? correct
+                ? ", correcta"
+                : ", incorrecta"
+              : answered
+                ? ", respondida"
+                : "";
+            const marker = submitted
+              ? correct
+                ? " ✓"
+                : " ×"
+              : answered
+                ? " •"
+                : "";
+            return (
+              '<button class="' +
+              (answered ? "done" : "") +
+              '" data-question="' +
+              itemIndex +
+              '" aria-current="' +
+              (index === itemIndex) +
+              '" aria-label="Pregunta ' +
+              (itemIndex + 1) +
+              status +
+              '">' +
+              (itemIndex + 1) +
+              marker +
+              "</button>"
+            );
+          })
+          .join("");
+        renderQuizLevels();
+      }
+
+      function goToQuestion(index) {
+        quizPositions[quizLevel.id] = index;
+        renderQuestion();
+        $("currentQuestion").focus();
+      }
+
+      $("quizLevels").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-quiz-level]");
+        if (!button) return;
+        quizLevel = quizLevels.find(
+          (level) => level.id === button.dataset.quizLevel,
+        );
+        renderQuestion();
+        $("quizLevels")
+          .querySelector('[aria-pressed="true"]')
+          .focus({ preventScroll: true });
+      });
+      $("quizPanel").addEventListener("click", (event) => {
+        const attempt = quizAttempt();
+        const index = quizPosition(attempt);
+        const answer = event.target.closest("[data-answer]");
+        if (answer && !attempt.submitted) {
+          attempt.picks[index] = Number(answer.dataset.answer);
+          state.attempts[quizLevel.id] = attempt;
+          quizPositions[quizLevel.id] = index;
+          saveState();
+          renderQuestion();
           $("quizPanel")
-            .querySelectorAll("[data-answer]")
-            .forEach((b) => {
-              b.disabled = true;
-              const idx = Number(b.dataset.answer);
-              if (idx === q.answer) b.classList.add("correct");
-              else if (idx === answered) b.classList.add("incorrect");
-            });
-          const allDone = state.solved.length === questions.length;
-          $("quizFeedback").hidden = false;
-          $("quizFeedback").innerHTML =
-            `<strong>${correct ? "✓ Bien resuelto." : "Todavía no. Revisemos la decisión."}${correct && allDone ? " Completaste los 10 desafíos." : ""}</strong><p>${escapeHTML(q.why)}</p><div class="actions"><button class="small primary" id="quizContinue">${correct ? (questionIndex === questions.length - 1 ? "Volver al primero →" : "Siguiente desafío →") : "Volver a intentar"}</button><button class="small" id="quizNode">Ver ${escapeHTML(q.node)}</button><a href="${q.doc}" target="_blank" rel="noopener noreferrer" style="font-size:11px">Documentación →</a></div>`;
-          renderQuestionMap();
+            .querySelector('[aria-pressed="true"]')
+            .focus({ preventScroll: true });
         }
-        if (e.target.closest("#quizContinue")) {
-          if (answered === questions[questionIndex].answer)
-            questionIndex = (questionIndex + 1) % questions.length;
-          answered = null;
-          renderQuestion();
-          $("quizPanel").querySelector("[data-answer]").focus();
-        }
-        if (e.target.closest("#quizNode")) {
-          const i = nodes.findIndex(
-            (n) => n.name === questions[questionIndex].node,
+        if (event.target.closest("#quizPrev") && index > 0)
+          goToQuestion(index - 1);
+        if (
+          event.target.closest("#quizNext") &&
+          index < quizLevel.questions.length - 1
+        )
+          goToQuestion(index + 1);
+        if (event.target.closest("#quizNode")) {
+          const nodeIndex = nodes.findIndex(
+            (node) => node.name === quizLevel.questions[index].node,
           );
-          if (i >= 0) openModal(i);
+          if (nodeIndex >= 0) openModal(nodeIndex);
         }
       });
-      $("questionMap").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-question]");
-        if (btn) {
-          questionIndex = Number(btn.dataset.question);
-          answered = null;
-          renderQuestion();
-          $("quizPanel").querySelector("[data-answer]").focus();
-        }
+      $("questionMap").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-question]");
+        if (button) goToQuestion(Number(button.dataset.question));
       });
+      $("submitQuiz").addEventListener("click", () => {
+        const attempt = quizAttempt();
+        if (attempt.submitted || attempt.picks.some((pick) => pick === null))
+          return;
+        attempt.submitted = true;
+        state.attempts[quizLevel.id] = attempt;
+        const solved = new Set(state.solved);
+        quizLevel.questions.forEach((question, index) => {
+          if (attempt.picks[index] === question.answer) solved.add(question.id);
+        });
+        state.solved = [...solved];
+        goToQuestion(
+          Math.max(
+            0,
+            quizLevel.questions.findIndex(
+              (question, index) => attempt.picks[index] !== question.answer,
+            ),
+          ),
+        );
+        saveState();
+        $("quizSummary").focus();
+      });
+      $("retryQuiz").addEventListener("click", () => {
+        state.attempts[quizLevel.id] = emptyQuizAttempt(quizLevel);
+        saveState();
+        goToQuestion(0);
+      });
+
       $("resetProgress").addEventListener("click", () => {
         if (!window.confirm("¿Borrar el progreso guardado en este navegador?"))
           return;
-        state = { favorites: [], mastered: [], solved: [] };
-        answered = null;
-        questionIndex = 0;
+        state = { favorites: [], mastered: [], solved: [], attempts: {} };
+        for (const level of quizLevels) delete quizPositions[level.id];
+        quizLevel = quizLevels[0];
         saveState();
         renderCards();
         renderQuestion();
@@ -8214,6 +9340,7 @@ management and policies by vote, contract, or otherwise. Control can be direct o
         $("labOperator").value = "gte";
         labStep = 2;
         setLabItems(example.lab);
+        setLabMode("free");
         showView("lab");
         $("main").scrollIntoView({ behavior: "instant", block: "start" });
         toast("Datos del ejemplo cargados en el laboratorio");
