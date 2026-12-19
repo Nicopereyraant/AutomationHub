@@ -1,5 +1,4 @@
 nav a{height:100%;font-size:14px;color:var(--soft);border-bottom:2px solid transparent}
-#sky{filter:hue-rotate(15deg) saturate(1.25)}
 #workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 .board{align-self:start;border:1px solid #363942;border-radius:15px;overflow:hidden;background:#171920}
 .toolbar{font-size:15px;gap:10px}
