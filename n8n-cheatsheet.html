@@ -104,7 +104,7 @@ management and policies by vote, contract, or otherwise. Control can be direct o
       name="description"
       content="Tu espacio para aprender n8n practicando: biblioteca de nodos, ejemplos de negocio, laboratorio de datos, desafíos y ejemplos de flujos."
     />
-    <title>n8n Lab · AutomationHub</title>
+    <title>Cheatsheet de n8n · AutomationHub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -293,7 +293,7 @@ management and policies by vote, contract, or otherwise. Control can be direct o
         font-weight: 700;
         white-space: nowrap;
       }
-      @media (max-width: 520px) {
+      @media (max-width: 830px) {
         .shell .topbar { height: auto; flex-wrap: wrap; padding: 14px 0; gap: 8px; }
       }
       .top-links a {
@@ -2132,12 +2132,13 @@ management and policies by vote, contract, or otherwise. Control can be direct o
     <a class="skip-link" href="#main">Ir al contenido</a>
     <div class="shell">
       <header class="topbar">
-        <a class="brand" href="./n8n-cheatsheet.html"
+        <a class="brand" href="./index.html"
           ><span class="brand-icon" aria-hidden="true">⦿─⦿</span> AutomationHub
-          <span>Aprendé haciendo</span></a
+          <span>Cheatsheet de n8n</span></a
         >
         <div class="top-links">
-          <a class="python-link" href="./python-lab.html">Python Lab →</a>
+          <a class="python-link" href="./n8n-lab.html">Curso n8n</a>
+          <a class="python-link" href="./python-lab.html">Python</a>
           <a
             href="https://docs.n8n.io/"
             target="_blank"
@@ -9660,7 +9661,34 @@ management and policies by vote, contract, or otherwise. Control can be direct o
       renderCards();
       renderQuestion();
       loadSample("normal");
-      showView(location.hash.slice(1) || "library", false);
+      // Direct links from the course and the hub. Keep the original hash navigation.
+      const params = new URLSearchParams(location.search);
+      const targetNode = nodes.findIndex((n) => n.name === params.get("node"));
+      const targetCase = businessExamples.find((c) => c.id === params.get("case"));
+      const targetLevel = quizLevels.find((l) => l.id === params.get("level"));
+      if (params.has("q")) {
+        $("searchInput").value = params.get("q").slice(0, 100);
+        renderCards();
+      }
+      if (targetCase) {
+        selectedExample = targetCase.id;
+        renderExamples();
+      }
+      if (targetLevel) {
+        quizLevel = targetLevel;
+        renderQuestion();
+      }
+      const section = targetCase ? "examples" : targetLevel ? "quiz" : "library";
+      showView(location.hash.slice(1) || section, false);
+      if (targetNode >= 0 || params.has("q") || targetCase || targetLevel) {
+        $("main").scrollIntoView();
+        if (targetNode >= 0 && currentView === "library") {
+          document.querySelector('[data-open="' + targetNode + '"]')?.focus();
+          openModal(targetNode);
+        } else if (targetCase && currentView === "examples") {
+          $("exampleDetail").scrollIntoView();
+        }
+      }
     </script>
   </body>
 </html>

@@ -1,6 +1,27 @@
 # AutomationHub
 
-Dos laboratorios interactivos en español. Abrí [Python Lab](./python-lab.html) o [n8n Lab](./n8n-cheatsheet.html). Para servir ambos en local podés usar `python -m http.server 4173` y visitar <http://localhost:4173/python-lab.html>.
+[Abrí AutomationHub](https://nicopereyraant.github.io/AutomationHub/) para elegir entre [Python](./python-lab.html) y [n8n](./n8n-lab.html), continuar el recorrido o buscar un nodo en la [cheatsheet](./n8n-cheatsheet.html). Cada curso conserva su propio progreso local en el navegador. Para desarrollo local usá `python -m http.server 4173` y visitá <http://localhost:4173/>.
+
+## Curso de n8n
+
+Ocho módulos con tres ejercicios por módulo y una pregunta de repaso. Cada ejercicio trae teoría, un ejemplo, datos ficticios, un simulador, pista y solución. El simulador reproduce la lógica del caso en JavaScript dentro del navegador. No ejecuta una instancia de n8n, no acepta expresiones arbitrarias ni se conecta con cuentas o servicios externos.
+
+| Nivel | Módulo | Práctica para llevar a n8n |
+| --- | --- | --- |
+| Inicial | Primeros pasos | Preparar pedidos |
+| Inicial | Datos y expresiones | Reunir contactos |
+| Inicial | Decisiones y ramas | Derivar consultas |
+| Intermedio | Webhooks y API | Preparar una respuesta |
+| Intermedio | Ventas y planillas | Distinguir altas y actualizaciones |
+| Intermedio | Reportes y control | Conciliar un cierre |
+| Avanzado | Errores y recuperación | Evaluar una pausa por límite de solicitudes |
+| Avanzado | Volumen y subflujos | Retomar una página desde el último cursor confirmado |
+
+- **Plantilla para n8n** ofrece un JSON por módulo, con inicio manual, un nodo Code que entrega datos de ejemplo y una nota con la consigna. Importalo en un workflow nuevo para practicar. Las plantillas requieren una instancia de n8n y los nodos indicados. No contienen credenciales ni dejan flujos activos.
+- Los enlaces abren un recurso en español y una clase del [canal oficial de n8n](https://www.youtube.com/@n8n-io) en inglés por módulo. Se indica cómo activar los subtítulos si están disponibles. El audio y los subtítulos dependen de YouTube. Los videos no se descargan ni se redistribuyen.
+- Referencias para profundizar en [estructura de datos](https://docs.n8n.io/data/data-structure/), [combinación de entradas](https://docs.n8n.io/flow-logic/merging/), [bucles](https://docs.n8n.io/flow-logic/looping/), [errores](https://docs.n8n.io/flow-logic/error-handling/) e [importación](https://docs.n8n.io/workflows/export-import/).
+- El temario está en `n8n/course.js` y el simulador en `n8n/lab.js`. El progreso se guarda bajo `automationhub.n8n.course.v1`. La biblioteca original conserva por separado favoritos, desafíos e historial. Si se bloquea el almacenamiento, se puede practicar durante la sesión.
+- El enlace del logotipo vuelve al inicio. Las páginas de curso usan recursos compartidos en `hub-art.js` y `python/lab.css`.
 
 ## Python Lab
 
@@ -19,7 +40,7 @@ Los 24 ejercicios de fundamentos se distribuyen en seis módulos. Cada módulo i
 - Las explicaciones y los ejercicios son originales. Los enlaces opcionales abren clases relacionadas en YouTube según el [índice del autor, Brais Moure](https://github.com/mouredev/Hello-Python#clases-en-vídeo). No se alojan copias de los videos.
 - El temario vive en `python/course.js`. Los identificadores guardados dependen del orden de alta de cada ejercicio en su ruta. Para agregar contenido, añadilo al final y ordenalo en `modules`. Mantené la carpeta `python/` junto a `python-lab.html`.
 
-## n8n Lab
+## Cheatsheet y laboratorio de n8n
 
 Cheatsheet interactiva en español para aprender n8n practicando.
 
@@ -61,6 +82,8 @@ npm test
 ```
 
 Si ya tenés Chromium instalado, podés usar `CHROMIUM_PATH=/ruta/a/chromium npm test`.
+
+La prueba del hub verifica las 24 prácticas, los ocho repasos y el contenido de las plantillas, además del cambio de curso, la persistencia, la búsqueda, los enlaces a nodos y casos y cinco anchos de pantalla. La importación en una instancia externa queda fuera de las pruebas.
 
 La prueba de Python usa la distribución local de Pyodide para ejecutar los 51 ejemplos, programas iniciales y soluciones en Chromium. También comprueba el repaso de los módulos, los borradores, la navegación, la cancelación y cinco anchos de pantalla. Con `TEST_CDN=1` usa la descarga real desde jsDelivr.
 
