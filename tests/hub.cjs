@@ -28,6 +28,7 @@ const { chromium } = require('playwright');
     const snap=async name=>{if(process.env.SNAP)await p.screenshot({path:name+'.png',fullPage:true})};
     await p.goto(url);
     await snap('hub');
+    const logo=await p.locator('.brand').innerHTML();
     await p.click('.n8n');
     await p.waitForSelector('#value');
     await snap('course');
@@ -84,7 +85,7 @@ const { chromium } = require('playwright');
     assert.deepEqual(await p.locator('.course .meta').allTextContents(),['15 módulos•51 ejercicios','8 módulos•24 ejercicios']);
     await p.click('.python');
     assert.match(await p.textContent('h1'),/Tu primer programa/);
-    await p.click('.switch a:first-child');
+    await p.click('.hub-links a[href="./n8n-lab.html"]');
     assert.match(await p.textContent('h1'),/Retomar/);
     assert.match(await p.textContent('#progress'),/24 de 24/);
     await p.click('.brand');
@@ -93,23 +94,35 @@ const { chromium } = require('playwright');
     await p.waitForSelector('#searchInput');
     assert.equal(await p.inputValue('#searchInput'),'Webhook');
     assert(await p.locator('.card-open').count()<53);
+    await p.goto(url+'n8n-cheatsheet.html?case=ventas');
+    await p.waitForURL('**/n8n-practica.html?case=ventas#examples');
+    assert(await p.isVisible('[data-example="ventas"][aria-pressed=true]'));
+    await p.goto(url+'n8n-cheatsheet.html?level=mid');
+    await p.waitForURL('**/n8n-practica.html?level=mid#quiz');
+    assert.equal(await p.evaluate(()=>quizLevel.id),'mid');
     for(const name of new Set(items.map(s=>s.nodes[0]))){
       await p.goto(url+'n8n-cheatsheet.html?node='+encodeURIComponent(name));
       assert.equal(await p.textContent('#modalName'),name);
       assert(await p.isVisible('dialog[open]'));
     }
     for(const id of new Set(items.map(s=>s.unit[2]))){
-      await p.goto(url+'n8n-cheatsheet.html?case='+id);
+      await p.goto(url+'n8n-practica.html?case='+id);
       assert(await p.isVisible('[data-example="'+id+'"][aria-pressed=true]'),id);
     }
     for(const level of ['low','mid','high']){
-      await p.goto(url+'n8n-cheatsheet.html?level='+level);
+      await p.goto(url+'n8n-practica.html?level='+level);
       assert.equal(await p.evaluate(()=>quizLevel.id),level);
     }
     for(const width of [320,375,768,1024,1440]){
       await p.setViewportSize({width,height:890});
-      for(const page of ['','python-lab.html','n8n-cheatsheet.html','n8n-lab.html']){
+      for(const page of ['','python-lab.html','n8n-cheatsheet.html','n8n-practica.html','n8n-lab.html']){
         await p.goto(url+page);
+        assert.equal(await p.locator('.brand').innerHTML(),logo);
+        assert.deepEqual(await p.locator('.hub-links a').allTextContents(),['Inicio','Python','n8n','Cheatsheet']);
+        assert.equal(await p.locator('.hub-links [aria-current]').count(),1);
+        if(process.env.SNAP && (width===1440||width===375)){
+          await p.screenshot({path:(page||'index')+width+'.png'});
+        }
         assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),page+' '+width);
         if(page==='n8n-lab.html'){
           await p.click(width<=1024?'#toggle':'#cases');

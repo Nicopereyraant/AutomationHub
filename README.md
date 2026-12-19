@@ -40,11 +40,14 @@ Los 24 ejercicios de fundamentos se distribuyen en seis módulos. Cada módulo i
 - Las explicaciones y los ejercicios son originales. Los enlaces opcionales abren clases relacionadas en YouTube según el [índice del autor, Brais Moure](https://github.com/mouredev/Hello-Python#clases-en-vídeo). No se alojan copias de los videos.
 - El temario vive en `python/course.js`. Los identificadores guardados dependen del orden de alta de cada ejercicio en su ruta. Para agregar contenido, añadilo al final y ordenalo en `modules`. Mantené la carpeta `python/` junto a `python-lab.html`.
 
-## Cheatsheet y laboratorio de n8n
+## Biblioteca de n8n
 
-Cheatsheet interactiva en español para aprender n8n practicando.
+La [cheatsheet](./n8n-cheatsheet.html) reúne 53 nodos. Buscá por nombre, descripción u operación, filtrá por categoría y guardá tus favoritos. El atajo `/` enfoca el buscador. Cada ficha explica el nodo, sus operaciones y consejos de uso.
 
-- Biblioteca de 53 nodos con búsqueda por nombre, descripción y operaciones, categorías, favoritos y estado de aprendizaje.
+## Prácticas del curso de n8n
+
+Desde el [curso](./n8n-lab.html) se accede al [laboratorio](./n8n-practica.html#lab), los [desafíos](./n8n-practica.html#quiz) y los [casos](./n8n-practica.html#examples). Los enlaces antiguos a esas actividades siguen funcionando.
+
 - Laboratorio con una misión guiada: elegí el nodo, configurá el IF, anticipá una rama y verificá el resultado. Descargá el workflow inicial para repetir el caso en n8n. El modo libre permite explorar con tus propios datos. Ambos modos muestran JSON y configuración en un panel desplegable.
 - Cuestionario de 30 desafíos, diez por nivel (bajo, intermedio y alto). El puntaje y las explicaciones aparecen al entregar cada bloque. Podés revisar o repetir un nivel.
 - Nueve ejemplos de flujos básicos y necesidades de negocio, con iconos SVG, configuración, entradas y salidas ilustrativas, ejercicios y guías descargables en Markdown.
@@ -53,7 +56,7 @@ Cheatsheet interactiva en español para aprender n8n practicando.
 
 ## Abrir la página
 
-El laboratorio de n8n sigue siendo un único HTML, sin compilación ni dependencias de ejecución. Abrí `n8n-cheatsheet.html` o serví esta carpeta:
+La navegación de las cinco páginas se comparte en `navigation.js` y `navigation.css`. Conservá los archivos y las subcarpetas juntos. Podés servir la raíz sin compilación.
 
 ```sh
 python3 -m http.server 4173
@@ -65,11 +68,9 @@ La ruta publicada en GitHub Pages se conserva: <https://nicopereyraant.github.io
 
 El laboratorio simula una transformación y un IF en el navegador. La descarga de la misión contiene Manual Trigger y un nodo que genera datos de prueba. Importala y agregá el IF para completar el ejercicio en n8n. Los ejemplos de negocio son guías con datos ficticios: no ejecutan acciones en servicios externos ni son workflows JSON importables. El caso de leads permite llevar los datos al laboratorio.
 
-Los iconos de los nodos usados en los ejemplos se incorporan como SVG en el HTML. No requieren llamadas a imágenes externas. La atribución, adaptaciones y licencia de origen figuran también en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Los iconos y las fichas de los nodos se comparten en `n8n/catalog.js`. No requieren llamadas a imágenes externas. La atribución, adaptaciones y licencia de origen figuran también en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Las fuentes de Google son opcionales: si no cargan, se usan las fuentes del sistema.
-
-Favoritos, nodos aprendidos, desafíos resueltos y el intento actual de cada nivel se guardan en `localStorage` bajo `automationhub.n8n.learning.v1`. Son locales a cada navegador y origen. Si el almacenamiento está bloqueado, se informa y la sesión sigue funcionando en memoria. “Borrar progreso” solicita confirmación y elimina el progreso de esta herramienta.
+Favoritos, nodos aprendidos, desafíos resueltos y el intento actual de cada nivel se guardan en `localStorage` bajo `automationhub.n8n.learning.v1`. Son locales a cada navegador y origen. Si el almacenamiento está bloqueado, se informa y la sesión sigue funcionando en memoria. La biblioteca permite borrar favoritos y marcas. La página de práctica permite borrar los resultados de los desafíos por separado. Ambas acciones requieren confirmación y conservan el avance del curso.
 
 ## Verificar cambios
 

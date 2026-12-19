@@ -6,17 +6,11 @@
   <title>Curso de n8n · AutomationHub</title>
   <link rel="stylesheet" href="python/lab.css">
   <link rel="stylesheet" href="n8n/lab.css">
+  <link rel="stylesheet" href="navigation.css">
 </head>
 <body>
-<header><div class="bar">
-  <a class="brand" href="./index.html"><svg width="34" height="32" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M8 22 15 10m6 0 7 12M11 24h13"/><circle cx="6" cy="24" r="4.5"/><circle cx="18" cy="7" r="4.5"/><circle cx="30" cy="24" r="4.5"/></svg>AutomationHub</a>
-  <nav aria-label="Secciones">
-    <a class="selected" href="./n8n-lab.html" aria-current="page"><i data-i="book"></i>Curso</a>
-    <button id="cases"><i data-i="routes"></i>Casos</button>
-    <a href="./n8n-cheatsheet.html#lab"><i data-i="terminal"></i>Laboratorio</a>
-  </nav>
-  <div class="switch"><a href="./python-lab.html">Python</a><a href="./n8n-cheatsheet.html">Cheatsheet</a></div>
-</div></header>
+<header class="hub-header" data-active="n8n"></header>
+<script src="navigation.js"></script>
 <div class="shell">
   <aside>
     <div class="subject"><svg width="43" height="32" viewBox="0 0 54 34" aria-hidden="true" fill="none" stroke="#ff826e" stroke-width="3.3"><circle cx="6" cy="22" r="4.5"/><circle cx="24" cy="22" r="4.5"/><circle cx="42" cy="6" r="4.5"/><circle cx="47" cy="28" r="4.5"/><path d="M11 22h8m10 0c6 0 4-16 9-16m-9 16c6 0 6 6 13 6"/></svg><strong>n8n Lab</strong><button id="toggle" aria-expanded="false" aria-controls="outline"><i data-i="list"></i>Temario</button></div>
@@ -24,6 +18,12 @@
     <div id="outline"></div>
   </aside>
   <main>
+    <nav class="course-links n8n-tools" aria-label="Herramientas del curso">
+    <a class="selected" href="./n8n-lab.html" aria-current="page"><i data-i="book"></i>Curso</a>
+    <a href="./n8n-practica.html#lab"><i data-i="terminal"></i>Laboratorio</a>
+    <a href="./n8n-practica.html#quiz"><i data-i="target"></i>Desafíos</a>
+    <button id="cases"><i data-i="routes"></i>Casos</button>
+  </nav>
     <section id="hero">
       <div id="heading"></div>
     </section>
@@ -53,6 +53,6 @@
 <dialog id="dialog" aria-labelledby="modalTitle"><form method="dialog"><button aria-label="Cerrar"><i data-i="x"></i></button></form><div id="modal"></div></dialog>
 <script src="hub-art.js"></script>
 <script src="n8n/course.js"></script>
-<script src="n8n/lab.js"></script>
+<script src="n8n/lab.js?v=2"></script>
 </body>
 </html>
