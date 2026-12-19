@@ -15,7 +15,7 @@ let item,selected;
 const solved=s=>state.done.includes(s.id);
 const group=i=>steps.filter(s=>s.module===i);
 const count=i=>group(i).filter(solved).length;
-const ref=(key,value)=>'./n8n-cheatsheet.html?'+key+'='+encodeURIComponent(value);
+const ref=(key,value)=>(key==='node'?'./n8n-cheatsheet.html?':'./n8n-practica.html?')+key+'='+encodeURIComponent(value);
 const nice=name=>name===edit?'Edit Fields':name;
 const format=rows=>Array.isArray(rows)?rows.map(r=>JSON.stringify(r)).join('\n')||'Sin resultados':JSON.stringify(rows,null,2);
 function save(){

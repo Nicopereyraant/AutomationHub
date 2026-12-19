@@ -1,4 +1,4 @@
-// Exercise the actual standalone HTML in Chromium, without a build step.
+// Exercise the static library and the course practice page in Chromium.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -7,13 +7,19 @@ const vm = require("node:vm");
 const { chromium } = require("playwright");
 
 (async () => {
-  const html = fs.readFileSync(path.join(__dirname, "../n8n-cheatsheet.html"));
-  const server = http.createServer((req, res) => {
-    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-    res.end(html);
+  const root=path.join(__dirname,'..');
+  const server=http.createServer((req,res)=>{
+    const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html';
+    const type={'.css':'text/css','.js':'text/javascript','.html':'text/html'}[path.extname(name)];
+    if(!type || !/^[a-z0-9/-]+\.(js|css|html)$/.test(name) || !fs.existsSync(path.join(root,name))){
+      res.writeHead(404);return res.end();
+    }
+    res.writeHead(200,{'Content-Type':type+'; charset=utf-8'});
+    res.end(fs.readFileSync(path.join(root,name)));
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const url = `http://127.0.0.1:${server.address().port}/n8n-cheatsheet.html`;
+  const practiceURL = url.replace("n8n-cheatsheet", "n8n-practica");
   let browser;
   try {
     browser = await chromium.launch({
@@ -33,6 +39,9 @@ const { chromium } = require("playwright");
     );
     await page.goto(url);
     assert.equal(await page.locator(".card").count(), 53);
+    assert.equal(await page.locator(".hero,.view-tab,#modalExamples,#view-quiz,#view-lab,#view-examples").count(), 0);
+    await page.keyboard.press("/");
+    assert.equal(await page.evaluate(()=>document.activeElement.id),"searchInput");
     await page.locator("#searchInput").fill("paginacion");
     assert.ok(
       (await page.locator(".card").count()) > 0,
@@ -68,7 +77,7 @@ const { chromium } = require("playwright");
     await page.locator("#studyFilter").selectOption("pending");
     assert.equal(await page.locator(".card").count(), 52);
 
-    await page.locator('.view-tab[data-view="lab"]').click();
+    await page.goto(practiceURL + "#lab");
     assert.equal(
       await page.locator("#missionTechnical pre").first().isVisible(),
       false,
@@ -350,11 +359,12 @@ const { chromium } = require("playwright");
     assert.equal(await page.locator("#quizCount").textContent(), "30/30");
 
     await page.goto(url + "#roadmap");
+    await page.waitForURL(practiceURL+"#examples");
     await page.reload();
     assert.equal(await page.locator("#view-examples").isVisible(), true);
     assert.equal(await page.locator('[data-view="roadmap"]').count(), 0);
     assert.equal(await page.locator("#quizCount").textContent(), "30/30");
-    await page.locator('[data-view="library"]').first().click();
+    await page.click('.hub-links a[href="./n8n-cheatsheet.html"]');
     await page.locator('[data-mastered="1"]').click();
     assert.deepEqual(
       await page.evaluate(
@@ -364,7 +374,7 @@ const { chromium } = require("playwright");
       ),
       ["0-0"],
     );
-    await page.getByRole("button", { name: /04 Ejemplos/ }).click();
+    await page.goto(practiceURL + "#examples");
     assert.equal(await page.locator("[data-example]").count(), 9);
     assert.equal(await page.locator("#examplePrev").isDisabled(), true);
     assert.equal(await page.locator("[data-example-step]").count(), 4);
@@ -558,15 +568,14 @@ const { chromium } = require("playwright");
       "examples preserve learning progress",
     );
 
-    // Node detail can lead to matching business recipes, with focus transferred after closing.
-    await page
-      .getByRole("button", { name: "01 Biblioteca 53", exact: true })
-      .click();
-    await page.locator("#studyFilter").selectOption("all");
-    await page.locator('[data-open="0"]').click();
+    // The practice page can still open a relevant node detail and filter its cases.
+    await page.click('[data-view="examples"]');
+    await page.click('[data-example="leads"]');
+    await page.click('[data-example-step="0"]');
+    await page.click('#exampleNode');
     await page.locator("#modalExamples").click();
     await page.waitForFunction(
-      () => document.getElementById("view-examples").hidden === false,
+      () => document.getElementById("exampleSearch").value === "Webhook",
     );
     assert.equal(await page.locator("#nodeDialog").isVisible(), false);
     assert.equal(await page.locator("#exampleSearch").inputValue(), "Webhook");
@@ -828,7 +837,9 @@ const { chromium } = require("playwright");
     for (const width of [320, 375, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       for (const view of ["library", "lab", "quiz", "examples"]) {
-        await page.locator(`.view-tab[data-view="${view}"]`).click();
+        if (view === "library") await page.goto(url);
+        else if (view === "lab") await page.goto(practiceURL + "#lab");
+        else await page.locator(`.view-tab[data-view="${view}"]`).click();
         assert.equal(
           await page.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth,
@@ -872,14 +883,19 @@ const { chromium } = require("playwright");
     await page.locator("#resetProgress").click();
     await page.reload();
     assert.equal(await page.locator("#quizCount").textContent(), "0/30");
+    await page.goto(url);
+    assert.equal(await page.locator("#masteredCount").textContent(), "2");
+    page.once("dialog", (dialog) => dialog.accept());
+    await page.click("#resetProgress");
+    await page.reload();
     assert.equal(await page.locator("#masteredCount").textContent(), "0");
-    assert.equal(
+    assert.deepEqual(
       await page.evaluate(
         () =>
           JSON.parse(localStorage.getItem("automationhub.n8n.learning.v1"))
             .tasks,
       ),
-      undefined,
+      ["0-0"],
     );
 
     // Blocked or malformed storage must never prevent the application from loading.

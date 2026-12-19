@@ -163,7 +163,7 @@ $('expand').onclick=()=>{
   const big=document.body.classList.toggle('big');
   $('expand').title=big?'Reducir editor':'Ampliar editor';
   $('expand').setAttribute('aria-label',$('expand').title);
-  document.querySelector('main').querySelectorAll('#hero,article,footer').forEach(el=>el.inert=big);
+  document.querySelector('main').querySelectorAll('#hero,article,footer,.course-links').forEach(el=>el.inert=big);
   document.querySelector('aside').inert=document.querySelector('header').inert=big;
   editor.focus();
 };

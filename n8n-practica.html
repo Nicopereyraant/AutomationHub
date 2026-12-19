@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Práctica de n8n · AutomationHub</title>
+    <link rel="stylesheet" href="n8n/catalog.css">
+    <link rel="stylesheet" href="navigation.css">
+    <link rel="stylesheet" href="n8n/practice.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Ir al contenido</a>
+    <header class="hub-header" data-active="n8n"></header>
+<script src="navigation.js"></script>
+    <div class="shell">
+      <nav class="course-links n8n-tools" aria-label="Práctica de n8n">
+        <a href="./n8n-lab.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 2 2 5V20Q7 17 12 21Q17 17 22 20V5Q17 2 12 6V21"/></svg>Curso</a>
+        <button class="view-tab" data-view="lab"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 5 7 7-7 7m9 0h8"/></svg>Laboratorio</button>
+        <button class="view-tab" data-view="quiz"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 .01 0M12 6a6 6 0 1 0 .01 0M12 11a1 1 0 1 0 .01 0"/></svg>Desafíos <span class="nav-count" id="quizCount"></span></button>
+        <button class="view-tab" data-view="examples"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7a2 2 0 1 0 0-4 2 2 0 1 0 0 4M5 7v10m0 4a2 2 0 1 0 0-4 2 2 0 1 0 0 4M5 16c0-6 13 0 13-9m0 0a2 2 0 1 0 0-4 2 2 0 1 0 0 4"/></svg>Casos <span class="nav-count" id="examplesNavCount"></span></button>
+      </nav>
+      <main id="main" tabindex="-1">
+        <p id="storageNote" class="storage-note" role="status" hidden>
+          No se puede guardar en este navegador. Tu progreso se mantendrá solo
+          mientras esta página esté abierta.
+        </p>
+        <section id="view-lab" aria-labelledby="labTitle" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="labTitle" tabindex="-1">Laboratorio de leads</h2>
+              <p>
+                Resolvé un caso paso a paso o probá tus propios datos en el
+                flujo visual.
+              </p>
+            </div>
+          </div>
+          <div
+            class="lab-modes actions"
+            role="group"
+            aria-label="Modo de práctica"
+          >
+            <button class="small" data-lab-mode="mission" aria-pressed="true">
+              Misión guiada
+            </button>
+            <button class="small" data-lab-mode="free" aria-pressed="false">
+              Explorar libremente
+            </button>
+          </div>
+          <div id="labMission">
+            <div class="panel mission-brief">
+              <div>
+                <h3>Separá los leads para ventas</h3>
+                <p>
+                  Mandá a ventas los leads con 70 puntos o más. Conservá los
+                  demás para revisión.
+                </p>
+              </div>
+              <ul
+                class="mission-leads"
+                id="missionLeads"
+                aria-label="Leads de la misión"
+              ></ul>
+            </div>
+            <div class="mission-grid">
+              <div class="panel">
+                <h3>1. Elegí un nodo</h3>
+                <p class="muted">
+                  Necesitás dos salidas para conservar todos los leads.
+                </p>
+                <div
+                  id="missionNodes"
+                  class="actions"
+                  role="group"
+                  aria-label="Nodo de decisión"
+                ></div>
+                <p
+                  class="mission-feedback"
+                  id="missionNodeFeedback"
+                  role="status"
+                  hidden
+                ></p>
+                <form id="missionConfig" hidden>
+                  <h3>2. Configurá la regla</h3>
+                  <div class="mission-fields">
+                    <label
+                      >Campo
+                      <select id="missionField" required>
+                        <option value="">Elegí un campo</option>
+                        <option value="email">email</option>
+                        <option value="score">score</option>
+                        <option value="name">name</option>
+                      </select>
+                    </label>
+                    <label
+                      >Tipo
+                      <select id="missionType" required>
+                        <option value="">Elegí un tipo</option>
+                        <option value="string">String (texto)</option>
+                        <option value="number">Number (número)</option>
+                      </select>
+                    </label>
+                    <label
+                      >Operador
+                      <select id="missionOperator" required>
+                        <option value="">Elegí una comparación</option>
+                        <option value="gt">Mayor que (&gt;)</option>
+                        <option value="gte">Mayor o igual (≥)</option>
+                      </select>
+                    </label>
+                    <label
+                      >Valor
+                      <input
+                        id="missionThreshold"
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="1"
+                        placeholder="0–100"
+                        required
+                      />
+                    </label>
+                  </div>
+                  <details class="mission-hint">
+                    <summary>Ver una pista</summary>
+                    <p>
+                      El campo <code>score</code> trae un número. Fijate si la
+                      persona con el puntaje justo en el mínimo tiene que pasar.
+                    </p>
+                  </details>
+                  <fieldset id="missionPrediction" hidden>
+                    <legend>Antes de ejecutar</legend>
+                    <label for="missionExpected"
+                      >¿Dónde esperás que quede Carla, que tiene 70?</label
+                    >
+                    <select id="missionExpected">
+                      <option value="">Elegí una rama</option>
+                      <option value="true">true · Ventas</option>
+                      <option value="false">false · Revisión</option>
+                    </select>
+                  </fieldset>
+                  <div class="actions">
+                    <button class="primary small" type="submit">
+                      Ejecutar la regla
+                    </button>
+                    <button class="small ghost" type="button" id="resetMission">
+                      Reiniciar misión
+                    </button>
+                  </div>
+                </form>
+              </div>
+              <div class="panel">
+                <h3>3. Inspeccioná la ejecución</h3>
+                <p
+                  id="missionResult"
+                  class="mission-feedback"
+                  tabindex="-1"
+                  role="status"
+                >
+                  Elegí un nodo y ejecutá una regla para ver las dos ramas.
+                </p>
+                <div id="missionBranches"></div>
+                <div id="missionTransfer" hidden>
+                  <h4>Repetilo en n8n</h4>
+                  <p>
+                    Importá el archivo, conectá un nodo IF a «Leads de prueba» y
+                    configurá la misma regla. Ejecutá el workflow manualmente y
+                    comprobá ambas salidas.
+                  </p>
+                  <a
+                    class="mission-download"
+                    id="missionDownload"
+                    download="n8n-mision-leads.json"
+                    >Descargar workflow de práctica ↓</a
+                  >
+                </div>
+              </div>
+            </div>
+            <details id="missionTechnical" class="panel lab-technical">
+              <summary>Ver JSON y lógica en n8n</summary>
+              <div class="lab-technical-grid">
+                <div>
+                  <p class="lab-code-label">Entrada del IF</p>
+                  <div class="code-box"><pre id="missionInput"></pre></div>
+                </div>
+                <div>
+                  <p class="lab-code-label">
+                    Configuración y salidas de la ejecución
+                  </p>
+                  <div class="code-box"><pre id="missionOutput"></pre></div>
+                </div>
+              </div>
+            </details>
+          </div>
+          <div id="labFree" hidden>
+            <div
+              class="lab-flow"
+              role="group"
+              aria-label="Pasos del flujo de leads"
+            >
+              <button
+                class="lab-node"
+                data-step="0"
+                data-lab-icon="Manual Trigger"
+              >
+                <span class="lab-node-icon" aria-hidden="true"></span>
+                <span
+                  ><strong>Entrada</strong><small id="labInputCount"></small
+                ></span>
+              </button>
+              <span class="lab-wire" aria-hidden="true">→</span>
+              <button
+                class="lab-node"
+                data-step="1"
+                data-lab-icon="Set / Edit Fields"
+              >
+                <span class="lab-node-icon" aria-hidden="true"></span>
+                <span
+                  ><strong>Edit Fields</strong><small id="labEditCount"></small
+                ></span>
+              </button>
+              <span class="lab-wire" aria-hidden="true">→</span>
+              <button
+                class="lab-node"
+                data-step="2"
+                data-lab-icon="IF"
+                aria-current="step"
+              >
+                <span class="lab-node-icon" aria-hidden="true"></span>
+                <span><strong>IF</strong><small id="labIfCount"></small></span>
+              </button>
+            </div>
+            <div class="lab-grid">
+              <div class="panel lab-editor">
+                <h3>Datos y regla</h3>
+                <div
+                  class="lab-samples actions"
+                  role="group"
+                  aria-label="Datos de ejemplo"
+                >
+                  <button class="small" data-sample="normal">3 leads</button>
+                  <button class="small" data-sample="missing">
+                    Datos incompletos
+                  </button>
+                  <button class="small" data-sample="empty">Sin items</button>
+                </div>
+                <div id="labLeads" class="lab-leads"></div>
+                <div class="actions">
+                  <button class="small" id="addLead">+ Agregar lead</button>
+                  <button class="small ghost" id="resetLab">Restablecer</button>
+                </div>
+                <div class="lab-rule" role="group" aria-label="Regla de IF">
+                  <label for="labOperator">Regla para el puntaje</label>
+                  <div>
+                    <select id="labOperator">
+                      <option value="gte">Mayor o igual (≥)</option>
+                      <option value="gt">Mayor que (&gt;)</option>
+                    </select>
+                    <label class="sr-only" for="threshold"
+                      >Puntaje mínimo</label
+                    >
+                    <input
+                      id="threshold"
+                      type="number"
+                      value="70"
+                      min="0"
+                      max="100"
+                      step="1"
+                      aria-describedby="labError"
+                    />
+                  </div>
+                  <p class="lab-rule-hint">
+                    Probá las dos reglas con un lead cuyo puntaje sea igual al
+                    mínimo.
+                  </p>
+                  <p id="labError" class="error" role="alert" hidden></p>
+                </div>
+              </div>
+              <div class="panel lab-inspector">
+                <h3 id="labStepTitle">Decisión del IF</h3>
+                <p id="labHelp" class="lab-help"></p>
+                <p id="labStatus" class="sr-only" role="status"></p>
+                <div id="labVisual"></div>
+              </div>
+            </div>
+            <details class="panel lab-technical" id="labTechnical">
+              <summary>Ver JSON y configuración de n8n</summary>
+              <div class="lab-technical-grid">
+                <div>
+                  <label for="labInput">Entrada en formato n8n</label>
+                  <textarea
+                    id="labInput"
+                    spellcheck="false"
+                    aria-describedby="inputHint labJsonError"
+                  ></textarea>
+                  <p class="muted" id="inputHint">
+                    Hasta 100 items. Cada item contiene un objeto
+                    <code>json</code>.
+                  </p>
+                  <button id="runLab" class="small">Aplicar JSON</button>
+                  <p id="labJsonError" class="error" role="alert" hidden></p>
+                </div>
+                <div>
+                  <p class="lab-code-label">Salida del paso seleccionado</p>
+                  <div class="code-box">
+                    <pre
+                      id="labOutput"
+                      aria-label="Resultado de la simulación"
+                    ></pre>
+                  </div>
+                  <div class="expression">
+                    <code id="labExpression"></code>
+                    <button
+                      class="small"
+                      id="copyExpression"
+                      aria-label="Copiar configuración del paso"
+                    >
+                      Copiar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <p class="lab-caption">
+              Simulación en el navegador con datos de ejemplo.
+              <a
+                href="https://docs.n8n.io/data/data-structure/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Cómo viajan los datos en n8n →</a
+              >
+            </p>
+          </div>
+        </section>
+        <section id="view-quiz" aria-labelledby="quizTitle" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="quizTitle" tabindex="-1">¿Cuánto sabés de n8n?</h2>
+              <p>
+                Elegí un nivel, respondé diez situaciones y entregá el bloque
+                para ver tu puntaje y las explicaciones.
+              </p>
+            </div>
+          </div>
+          <div
+            class="quiz-levels"
+            id="quizLevels"
+            role="group"
+            aria-label="Nivel del cuestionario"
+          ></div>
+          <div class="quiz-layout">
+            <div class="panel" id="quizPanel"></div>
+            <aside class="panel quiz-side">
+              <h3 id="quizSummary" tabindex="-1" aria-live="polite"></h3>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="quizProgress"></div>
+              </div>
+              <p id="quizStatus"></p>
+              <div
+                class="question-map"
+                id="questionMap"
+                role="group"
+                aria-label="Elegir pregunta"
+              ></div>
+              <div class="actions quiz-actions">
+                <button class="primary small" id="submitQuiz" disabled>
+                  Entregar nivel
+                </button>
+                <button class="small" id="retryQuiz" hidden>
+                  Intentar de nuevo
+                </button>
+              </div>
+            </aside>
+          </div>
+        </section>
+        <section id="view-examples" aria-labelledby="examplesTitle" hidden>
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">DE UNA NECESIDAD A UN WORKFLOW</span>
+              <h2 id="examplesTitle" tabindex="-1">
+                Casos de trabajo
+              </h2>
+              <p>
+                Elegí un caso, recorré sus nodos y entendé qué entra, qué se
+                decide y qué sale.
+              </p>
+            </div>
+            <span class="tag" id="examplesGuideCount">9 GUÍAS PRÁCTICAS</span>
+          </div>
+          <div class="notice">
+            Empezá por “Separar pedidos por importe”: usa nodos nativos y no
+            requiere credenciales. Los casos muestran datos ficticios y salidas
+            ilustrativas; no ejecutan workflows ni envían mensajes. Las guías se
+            descargan en Markdown para seguirlas en tu n8n.
+          </div>
+          <div class="toolbar">
+            <label class="search-wrap"
+              ><span aria-hidden="true">⌕</span
+              ><span class="sr-only">Buscar ejemplos por necesidad o nodo</span
+              ><input
+                id="exampleSearch"
+                type="search"
+                placeholder="Buscar una necesidad o un nodo: stock, IF, Gmail…"
+                autocomplete="off"
+            /></label>
+          </div>
+          <div
+            class="categories"
+            id="exampleAreas"
+            role="group"
+            aria-label="Áreas de los ejemplos"
+          ></div>
+          <p
+            class="result-line"
+            id="exampleCount"
+            role="status"
+            aria-live="polite"
+          ></p>
+          <div class="case-grid" id="exampleCards"></div>
+          <div class="empty" id="exampleEmpty" hidden>
+            <p>No encontramos ejemplos con esos filtros.</p>
+            <button id="clearExampleFilters">
+              Limpiar filtros de ejemplos
+            </button>
+          </div>
+          <article
+            class="case-detail panel"
+            id="exampleDetail"
+            aria-labelledby="exampleName"
+          >
+            <div class="section-head">
+              <div>
+                <span class="section-kicker" id="exampleLevel"></span>
+                <h3 id="exampleName" tabindex="-1"></h3>
+              </div>
+              <button class="small" id="downloadExample">
+                Descargar guía .md ↓
+              </button>
+            </div>
+            <div class="case-context">
+              <div>
+                <span class="panel-title">NECESIDAD DEL NEGOCIO</span>
+                <p id="exampleNeed"></p>
+              </div>
+              <div>
+                <span class="panel-title">RESULTADO DEL EJEMPLO</span>
+                <p id="exampleResult"></p>
+              </div>
+            </div>
+            <details class="case-requirements">
+              <summary>Qué necesitás para armarlo en n8n</summary>
+              <ul id="exampleRequires"></ul>
+            </details>
+            <div class="monthly-controls" id="monthlyControls" hidden>
+              <span class="panel-title"
+                >CAMBIÁ EL ESTADO DEL DRIVE DE EJEMPLO</span
+              >
+              <div class="actions scenario-presets">
+                <button class="small" data-monthly-preset="new">
+                  Sin estructura</button
+                ><button class="small" data-monthly-preset="month">
+                  Mes nuevo</button
+                ><button class="small" data-monthly-preset="existing">
+                  Todo existente
+                </button>
+              </div>
+              <div class="scenario-fields">
+                <label
+                  ><input type="checkbox" id="monthlyYear" checked /> Existe la
+                  carpeta del año</label
+                >
+                <label
+                  ><input type="checkbox" id="monthlyMonth" /> Existe la carpeta
+                  del mes</label
+                >
+                <label
+                  ><input type="checkbox" id="monthlyReport" /> Existe el
+                  reporte mensual</label
+                >
+                <label
+                  ><input type="checkbox" id="monthlyVerified" checked /> Carga
+                  completa: 3 de 3 filas</label
+                >
+                <label for="monthlySource"
+                  >Fuente de datos
+                  <select id="monthlySource">
+                    <option value="bigquery">BigQuery</option>
+                    <option value="sql">PostgreSQL / SQL</option>
+                  </select></label
+                >
+              </div>
+              <p id="monthlyStatus" role="status"></p>
+              <p class="muted">
+                Los controles cambian datos ficticios y la ruta ilustrativa. No
+                consultan tu Drive ni ejecutan estos nodos.
+              </p>
+            </div>
+            <p class="panel-title">RECORRIDO DEL EJEMPLO · ELEGÍ UN NODO</p>
+            <div
+              class="case-journey"
+              id="exampleJourney"
+              role="group"
+              aria-label="Pasos del ejemplo de negocio"
+            ></div>
+            <div class="case-step-header">
+              <div>
+                <p
+                  class="question-number"
+                  id="exampleStepStatus"
+                  role="status"
+                ></p>
+                <h3 id="exampleStepTitle"></h3>
+              </div>
+              <button class="small" id="exampleNode">
+                Ver nodo en biblioteca →
+              </button>
+            </div>
+            <p id="exampleWhy" class="case-why"></p>
+            <div class="case-setup">
+              <span class="panel-title">CÓMO CONFIGURAR ESTE PASO</span>
+              <ol id="exampleSetup"></ol>
+              <a id="exampleDocs" target="_blank" rel="noopener noreferrer"
+                >Documentación del nodo →</a
+              >
+            </div>
+            <p class="notice case-branch" id="exampleBranch" hidden></p>
+            <div class="case-data">
+              <div>
+                <span class="panel-title">ENTRADA DEL PASO</span>
+                <div class="code-box"><pre id="exampleInput"></pre></div>
+              </div>
+              <div>
+                <span class="panel-title" id="exampleOutputLabel"></span>
+                <div class="code-box"><pre id="exampleOutput"></pre></div>
+              </div>
+            </div>
+            <div class="actions case-step-actions">
+              <button id="examplePrev" class="small">← Paso anterior</button
+              ><button id="exampleNext" class="small primary">
+                Siguiente paso →</button
+              ><button id="exampleToLab" class="small" hidden>
+                Probar estos leads en el laboratorio →
+              </button>
+            </div>
+            <details class="case-snippet" id="exampleSnippet" hidden>
+              <summary id="exampleSnippetLabel"></summary>
+              <div class="code-box"><pre id="exampleSnippetText"></pre></div>
+            </details>
+            <details class="case-exercise" id="exampleExercise">
+              <summary>Practicá: <span id="exampleQuestion"></span></summary>
+              <p id="exampleAnswer"></p>
+            </details>
+            <div class="case-production">
+              <span class="panel-title">AL LLEVARLO A UN NEGOCIO</span>
+              <p id="exampleProduction"></p>
+            </div>
+            <section
+              class="performance-panel"
+              id="performancePanel"
+              aria-labelledby="performanceTitle"
+              hidden
+            >
+              <span class="section-kicker">VOLUMEN, PAYLOAD Y TIEMPO</span>
+              <h3 id="performanceTitle">
+                Dimensioná un lote antes de ejecutarlo.
+              </h3>
+              <p class="muted">
+                Estimación didáctica. Medí tus datos serializados y tu
+                instancia: estos valores no son límites de n8n ni garantías de
+                rendimiento.
+              </p>
+              <div class="budget-inputs">
+                <label
+                  >Filas totales<input
+                    id="budgetRows"
+                    type="number"
+                    min="1"
+                    max="1000000000"
+                    step="1"
+                    value="100000"
+                /></label>
+                <label
+                  >Filas por lote<input
+                    id="budgetBatch"
+                    type="number"
+                    min="1"
+                    max="1000000"
+                    step="1"
+                    value="500"
+                /></label>
+                <label
+                  >Bytes promedio por fila<input
+                    id="budgetBytes"
+                    type="number"
+                    min="1"
+                    max="10000000"
+                    step="1"
+                    value="800"
+                /></label>
+                <label
+                  >Segundos de trabajo por lote<input
+                    id="budgetSeconds"
+                    type="number"
+                    min="0.1"
+                    max="86400"
+                    step="0.1"
+                    value="2"
+                /></label>
+                <label
+                  >Pausa entre lotes (seg.)<input
+                    id="budgetPause"
+                    type="number"
+                    min="0"
+                    max="86400"
+                    step="0.1"
+                    value="1"
+                /></label>
+                <label
+                  >Presupuesto del padre (seg.)<input
+                    id="budgetTimeout"
+                    type="number"
+                    min="1"
+                    max="604800"
+                    step="1"
+                    value="300"
+                /></label>
+                <label
+                  >Objetivo de payload (KiB)<input
+                    id="budgetPayload"
+                    type="number"
+                    min="1"
+                    max="1048576"
+                    step="1"
+                    value="1024"
+                /></label>
+              </div>
+              <p id="budgetError" class="error" role="alert" hidden></p>
+              <div
+                class="budget-results"
+                id="budgetResults"
+                role="status"
+                aria-live="polite"
+              >
+                <div>
+                  <strong id="budgetBatchCount"></strong
+                  ><span>lotes estimados</span>
+                </div>
+                <div>
+                  <strong id="budgetBatchSize"></strong
+                  ><span>KiB de filas por lote</span>
+                </div>
+                <div>
+                  <strong id="budgetDuration"></strong
+                  ><span>segundos en serie</span>
+                </div>
+              </div>
+              <p class="notice" id="budgetAdvice"></p>
+              <div class="performance-notes">
+                <div>
+                  <h4>Paginar desde la fuente</h4>
+                  <p>
+                    BigQuery: jobId + pageToken. SQL: cursor estable y orden
+                    determinista. Descargar todo y después usar Loop Over Items
+                    conserva el problema inicial. maxResults del nodo BigQuery
+                    no limita necesariamente el total devuelto.
+                  </p>
+                </div>
+                <div>
+                  <h4>Retornar un recibo pequeño</h4>
+                  <p>
+                    Padre → hijo: IDs, período y cursor. Hijo → padre: filas
+                    confirmadas, estado y siguiente cursor. No devuelvas los
+                    rows ni acumules todos los lotes en el padre.
+                  </p>
+                </div>
+                <div>
+                  <h4>Preservar el presupuesto</h4>
+                  <p>
+                    Un padre que espera a sus hijos puede agotar su tiempo
+                    total. Concurrencia acotada, checkpoints, backoff con jitter
+                    y reintentos limitados. Si no alcanza, reanudá desde otra
+                    ejecución y esperá su cierre persistente antes de notificar.
+                  </p>
+                </div>
+              </div>
+              <p class="doc-note">
+                La estimación usa filas × bytes, sin envoltorio JSON, copias en
+                memoria, latencia adicional ni reintentos. Sheets recomienda
+                alrededor de 2 MB por petición; es una recomendación, no un
+                límite universal. Ajustá por la API, el proxy y el plan de tu
+                instancia.
+              </p>
+              <div class="road-links">
+                <a
+                  href="https://docs.n8n.io/hosting/scaling/memory-errors/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Memoria en n8n →</a
+                ><a
+                  href="https://docs.n8n.io/flow-logic/subworkflows/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Subworkflows →</a
+                ><a
+                  href="https://cloud.google.com/bigquery/docs/paging-results"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Páginas BigQuery →</a
+                ><a
+                  href="https://developers.google.com/workspace/sheets/api/limits"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Cuotas de Sheets →</a
+                ><a
+                  href="https://docs.n8n.io/workflows/settings/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Timeout del workflow →</a
+                >
+              </div>
+            </section>
+          </article>
+        </section>
+      </main>
+      <footer class="footer">
+        <span>Los resultados se guardan en este navegador.</span>
+        <button id="resetProgress">Borrar resultados de los desafíos</button>
+      </footer>
+      <details class="icon-credits">
+        <summary>Iconos de nodos y atribución</summary>
+        <p>
+          Iconos del proyecto n8n y logos de sus integraciones. Se incluyen como SVG locales. Se adaptaron accesibilidad, tamaño, color e IDs internos de
+          SVG.
+        </p>
+        <a
+          href="https://github.com/n8n-io/n8n"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Fuente n8n</a
+        >
+        ·
+        <a
+          href="https://github.com/n8n-io/n8n/blob/master/LICENSE.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Licencia original</a
+        >
+      </details>
+    </div>
+    <dialog
+      id="nodeDialog"
+      aria-labelledby="modalName"
+      aria-describedby="modalDesc"
+    >
+      <div class="modal-header">
+        <div class="modal-title-row">
+          <div class="modal-title">
+            <div class="node-icon" id="modalIcon"></div>
+            <div>
+              <div class="node-cat" id="modalCat"></div>
+              <h2 id="modalName"></h2>
+            </div>
+          </div>
+          <button
+            class="small ghost"
+            id="closeModal"
+            aria-label="Cerrar detalle del nodo"
+          >
+            ✕
+          </button>
+        </div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-actions">
+          <button id="modalFavorite" aria-pressed="false"></button
+          ><button id="modalMastered" aria-pressed="false"></button>
+          <button id="modalExamples" hidden>
+            Ver ejemplos con este nodo →
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <span class="panel-title">OPERACIONES Y CONCEPTOS</span>
+        <div class="op-list" id="modalOps"></div>
+        <div class="tips-section" id="modalTips"></div>
+        <p class="doc-note">
+          Las operaciones pueden variar según la versión del nodo y del
+          servicio.
+          <a
+            href="https://docs.n8n.io/integrations/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Consultar la documentación oficial →</a
+          >
+        </p>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <noscript>Activá JavaScript para usar esta página.</noscript>
+    <script src="n8n/catalog.js"></script>
+    <script src="n8n/node-detail.js"></script>
+    <script src="n8n/practice.js"></script>
+  </body>
+</html>

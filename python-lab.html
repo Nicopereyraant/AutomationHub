@@ -5,17 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Python Lab · AutomationHub</title>
   <link rel="stylesheet" href="python/lab.css">
+  <link rel="stylesheet" href="navigation.css">
 </head>
 <body>
-<header><div class="bar">
-  <a class="brand" href="./index.html"><svg width="34" height="32" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M8 22 15 10m6 0 7 12M11 24h13"/><circle cx="6" cy="24" r="4.5"/><circle cx="18" cy="7" r="4.5"/><circle cx="30" cy="24" r="4.5"/></svg>AutomationHub</a>
-  <nav aria-label="Secciones">
-    <button id="learn" class="selected"><i data-i="book"></i>Curso</button>
-    <button id="routes"><i data-i="routes"></i>Rutas</button>
-    <button id="play"><i data-i="terminal"></i>Playground</button>
-  </nav>
-  <div class="switch"><a href="./n8n-lab.html">Curso n8n</a><a href="./n8n-cheatsheet.html">Cheatsheet</a></div>
-</div></header>
+<header class="hub-header" data-active="python"></header>
+<script src="navigation.js"></script>
 <div class="shell">
   <aside>
     <div class="subject"><svg width="37" height="37" viewBox="0 0 36 36" aria-hidden="true"><path fill="#71b4f1" d="M18 1Q9 1 9 6v4h10v1H6Q1 11 1 19t5 8h3v-5q0-5 5-5h9q4 0 4-4V6q0-5-9-5"/><path transform="rotate(180 18 18)" fill="#ffd465" d="M18 1Q9 1 9 6v4h10v1H6Q1 11 1 19t5 8h3v-5q0-5 5-5h9q4 0 4-4V6q0-5-9-5"/><circle cx="14" cy="6" r="1.6"/><circle cx="22" cy="30" r="1.6"/></svg><strong>Python Lab</strong><button id="toggle" aria-expanded="false" aria-controls="outline"><i data-i="list"></i>Temario</button></div>
@@ -23,6 +17,11 @@
     <div id="outline"></div>
   </aside>
   <main>
+    <nav class="course-links" aria-label="Herramientas del curso">
+    <button id="learn" class="selected"><i data-i="book"></i>Curso</button>
+    <button id="routes"><i data-i="routes"></i>Rutas</button>
+    <button id="play"><i data-i="terminal"></i>Playground</button>
+  </nav>
     <section id="hero">
       <div id="heading"></div>
     </section>
