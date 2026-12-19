@@ -164,3 +164,15 @@ dialog .primary,article>.primary,article>.secondary{margin-top:16px}
 .choice.miss{color:var(--coral);border-color:var(--coral)}
 #message button{display:inline-flex;margin:6px 0 0 14px;text-decoration:underline;text-underline-offset:3px}
 #counter.good{color:var(--mint)}
+
+.switch{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:14px;color:var(--soft)}
+@media(max-width:920px){
+ .bar{height:auto;flex-wrap:wrap;gap:6px;padding-top:12px}
+ .switch{gap:14px;font-size:13px}
+ nav{order:3;width:100%;height:46px;justify-content:space-around}
+}
+@media(max-width:380px){
+ .switch{font-size:12px;gap:8px}
+ .brand{font-size:16px;gap:5px}
+ .brand svg{width:24px}
+}
