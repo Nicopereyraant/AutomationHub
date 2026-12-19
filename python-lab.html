@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Python Lab · AutomationHub</title>
+  <link rel="stylesheet" href="python/lab.css">
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="./n8n-cheatsheet.html"><svg width="34" height="32" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M8 22 15 10m6 0 7 12M11 24h13"/><circle cx="6" cy="24" r="4.5"/><circle cx="18" cy="7" r="4.5"/><circle cx="30" cy="24" r="4.5"/></svg>AutomationHub</a>
+  <nav aria-label="Secciones">
+    <button id="learn" class="selected"><i data-i="book"></i>Curso</button>
+    <button id="routes"><i data-i="routes"></i>Rutas</button>
+    <button id="play"><i data-i="terminal"></i>Playground</button>
+  </nav>
+  <a class="back" href="./n8n-cheatsheet.html">n8n Lab <i data-i="external"></i></a>
+</div></header>
+<div class="shell">
+  <aside>
+    <div class="subject"><svg width="37" height="37" viewBox="0 0 36 36" aria-hidden="true"><path fill="#71b4f1" d="M18 1Q9 1 9 6v4h10v1H6Q1 11 1 19t5 8h3v-5q0-5 5-5h9q4 0 4-4V6q0-5-9-5"/><path transform="rotate(180 18 18)" fill="#ffd465" d="M18 1Q9 1 9 6v4h10v1H6Q1 11 1 19t5 8h3v-5q0-5 5-5h9q4 0 4-4V6q0-5-9-5"/><circle cx="14" cy="6" r="1.6"/><circle cx="22" cy="30" r="1.6"/></svg><strong>Python Lab</strong><button id="toggle" aria-expanded="false" aria-controls="outline"><i data-i="list"></i>Temario</button></div>
+    <div id="progress"></div>
+    <div id="outline"></div>
+  </aside>
+  <main>
+    <section id="hero">
+      <canvas id="sky" width="400" height="76" aria-hidden="true"></canvas>
+      <div id="heading"></div>
+    </section>
+    <div id="workspace">
+      <article id="notes"></article>
+      <section class="ide" aria-label="Editor de Python">
+        <div class="toolbar">
+          <span class="filename"><i data-i="code"></i> main.py</span>
+          <button id="reset" title="Restaurar código inicial" aria-label="Restaurar código inicial"><i data-i="reset"></i></button>
+          <button id="expand" title="Ampliar editor" aria-label="Ampliar editor"><i data-i="expand"></i></button>
+          <button id="run" class="primary" title="Ctrl + Enter"><i data-i="run"></i>Ejecutar</button>
+        </div>
+        <div class="codebox">
+          <pre id="numbers" aria-hidden="true"></pre>
+          <pre id="colors" aria-hidden="true"></pre>
+          <textarea id="code" aria-label="Código Python" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" wrap="off" maxlength="30000"></textarea>
+        </div>
+        <details id="inputs"><summary>Entrada para input()</summary><textarea id="stdin" aria-label="Datos para input" placeholder="Un valor por línea"></textarea></details>
+        <div class="consolebar"><i data-i="terminal"></i>Consola <span id="engine"></span><button id="clear" title="Limpiar consola" aria-label="Limpiar consola"><i data-i="trash"></i></button></div>
+        <div class="result" aria-live="polite"><pre id="output"></pre><div id="message"></div></div>
+        <div class="status"><span id="storage"></span><span id="pos"></span></div>
+      </section>
+    </div>
+    <footer><button id="prev"><i data-i="left"></i>Anterior</button><span id="counter"></span><button id="next">Siguiente<i data-i="right"></i></button></footer>
+  </main>
+</div>
+<dialog id="dialog" aria-labelledby="modalTitle"><form method="dialog"><button aria-label="Cerrar"><i data-i="x"></i></button></form><div id="modal"></div></dialog>
+<script src="python/course.js"></script>
+<script src="python/runtime.js"></script>
+<script src="python/lab.js"></script>
+</body>
+</html>

@@ -2,9 +2,10 @@
   "name": "automationhub-n8n-lab",
   "private": true,
   "scripts": {
-    "test": "node tests/smoke.cjs"
+    "test": "node tests/smoke.cjs && node tests/python.cjs"
   },
   "devDependencies": {
-    "playwright": "1.62.1"
+    "playwright": "1.62.1",
+    "pyodide": "0.27.7"
   }
 }
