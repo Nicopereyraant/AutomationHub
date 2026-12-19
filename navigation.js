@@ -5,6 +5,7 @@
     ['inicio', './index.html', 'Inicio'],
     ['python', './python-lab.html', 'Python'],
     ['n8n', './n8n-lab.html', 'n8n'],
+    ['sql', './sql-lab.html', 'SQL'],
     ['biblioteca', './n8n-cheatsheet.html', 'Cheatsheet']
   ];
   const book = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q7 2 2 5V20Q7 17 12 21Q17 17 22 20V5Q17 2 12 6V21"/></svg>';

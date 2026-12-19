@@ -79,10 +79,13 @@ const { chromium } = require('playwright');
     await p.keyboard.press('Escape');
     await p.click('.brand');
     await p.waitForSelector('.courses');
-    assert.equal(await p.locator('.course').count(),2);
+    assert.equal(await p.locator('.course').count(),3);
     assert.equal(await p.locator('.course .preview,.course .track,.course .cta,.course pre').count(),0);
-    assert.deepEqual(await p.locator('.course h2').allTextContents(),['Python','n8n']);
-    assert.deepEqual(await p.locator('.course .meta').allTextContents(),['15 módulos•51 ejercicios','8 módulos•24 ejercicios']);
+    assert.deepEqual(await p.locator('.course h2').allTextContents(),['Python','n8n','SQL']);
+    assert.deepEqual(await p.locator('.course .meta').allTextContents(),['15 módulos•51 ejercicios','8 módulos•24 ejercicios','12 módulos•48 ejercicios']);
+    await p.click('.sql');
+    assert.match(await p.textContent('h1'),/Tu primera consulta/);
+    await p.click('.brand');
     await p.click('.python');
     assert.match(await p.textContent('h1'),/Tu primer programa/);
     await p.click('.hub-links a[href="./n8n-lab.html"]');
@@ -115,10 +118,10 @@ const { chromium } = require('playwright');
     }
     for(const width of [320,375,768,1024,1440]){
       await p.setViewportSize({width,height:890});
-      for(const page of ['','python-lab.html','n8n-cheatsheet.html','n8n-practica.html','n8n-lab.html']){
+      for(const page of ['','python-lab.html','n8n-cheatsheet.html','n8n-practica.html','n8n-lab.html','sql-lab.html']){
         await p.goto(url+page);
         assert.equal(await p.locator('.brand').innerHTML(),logo);
-        assert.deepEqual(await p.locator('.hub-links a').allTextContents(),['Inicio','Python','n8n','Cheatsheet']);
+        assert.deepEqual(await p.locator('.hub-links a').allTextContents(),['Inicio','Python','n8n','SQL','Cheatsheet']);
         assert.equal(await p.locator('.hub-links [aria-current]').count(),1);
         if(process.env.SNAP && (width===1440||width===375)){
           await p.screenshot({path:(page||'index')+width+'.png'});
