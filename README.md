@@ -1,4 +1,25 @@
-# AutomationHub · n8n Lab
+# AutomationHub
+
+Dos laboratorios interactivos en español. Abrí [Python Lab](./python-lab.html) o [n8n Lab](./n8n-cheatsheet.html). Para servir ambos en local podés usar `python -m http.server 4173` y visitar <http://localhost:4173/python-lab.html>.
+
+## Python Lab
+
+Los 24 ejercicios de fundamentos se distribuyen en seis módulos. Cada módulo incluye ejemplos editables, un desafío integrador y una pregunta de repaso con explicación. Las pistas y soluciones son opcionales. Al terminar la base aparece el selector de rutas. Desde **Rutas** también podés explorar los tres recorridos en cualquier momento.
+
+| Ruta | Módulos | Ejercicios |
+| --- | --- | ---: |
+| Fundamentos | Primeros pasos, decisiones, colecciones, bucles, funciones y errores, archivos y objetos | 24 |
+| Automatización | Archivos y avisos, planificación de lotes, eventos y reintentos simulados | 9 |
+| Análisis de datos | CSV, métricas, control de calidad e informes | 9 |
+| Desarrollo de apps | Modelo de tareas, búsqueda y paginación, servicio en memoria | 9 |
+
+- Usá **Ejecutar** o Ctrl + Enter. Para `input()`, cargá una línea por respuesta en Entrada. Esc sale de la ampliación o permite mover el foco fuera del editor. Los ejemplos se abren en un espacio temporal. El Playground libre conserva su propio borrador y permite descargar un archivo .py.
+- [Pyodide 0.27.7](https://pyodide.org/en/0.27.7/usage/webworker.html) se descarga desde jsDelivr al ejecutar. Necesitás internet para la primera carga. El código se ejecuta en un Web Worker con un límite de seis segundos después de la carga. Cada intento recibe variables nuevas. Los archivos virtuales pueden durar hasta que se reinicie el intérprete. Usá código de confianza y datos de práctica. El worker permite interrumpir el cálculo y no constituye un entorno de seguridad para código ajeno.
+- Progreso y borradores se guardan localmente bajo `automationhub.python.v1`, por navegador y origen. El modo sin almacenamiento funciona en memoria. Las respuestas de repaso son de autoevaluación y no afectan el progreso. Las comprobaciones didácticas incluyen salidas, estados o casos adicionales, según la consigna.
+- Las explicaciones y los ejercicios son originales. Los enlaces opcionales abren clases relacionadas en YouTube según el [índice del autor, Brais Moure](https://github.com/mouredev/Hello-Python#clases-en-vídeo). No se alojan copias de los videos.
+- El temario vive en `python/course.js`. Los identificadores guardados dependen del orden de alta de cada ejercicio en su ruta. Para agregar contenido, añadilo al final y ordenalo en `modules`. Mantené la carpeta `python/` junto a `python-lab.html`.
+
+## n8n Lab
 
 Cheatsheet interactiva en español para aprender n8n practicando.
 
@@ -11,7 +32,7 @@ Cheatsheet interactiva en español para aprender n8n practicando.
 
 ## Abrir la página
 
-La aplicación sigue siendo un único HTML, sin compilación ni dependencias de ejecución. Abrí `n8n-cheatsheet.html` o serví esta carpeta:
+El laboratorio de n8n sigue siendo un único HTML, sin compilación ni dependencias de ejecución. Abrí `n8n-cheatsheet.html` o serví esta carpeta:
 
 ```sh
 python3 -m http.server 4173
@@ -41,7 +62,9 @@ npm test
 
 Si ya tenés Chromium instalado, podés usar `CHROMIUM_PATH=/ruta/a/chromium npm test`.
 
-La prueba levanta un servidor temporal y verifica catálogo, búsqueda, filtros, teclado y modal, persistencia, validación y ramas del laboratorio, la misión, su descarga, los 30 desafíos y su corrección por nivel, borrado con confirmación, almacenamiento bloqueado o corrupto, los nueve casos de negocio y sus descargas, los escenarios de creación/reutilización y conciliación mensual, contratos pequeños de subworkflows, estimación de payload/tiempo, unicidad de IDs SVG y las cuatro vistas a 320, 375, 768 y 1440 píxeles.
+La prueba de Python usa la distribución local de Pyodide para ejecutar los 51 ejemplos, programas iniciales y soluciones en Chromium. También comprueba el repaso de los módulos, los borradores, la navegación, la cancelación y cinco anchos de pantalla. Con `TEST_CDN=1` usa la descarga real desde jsDelivr.
+
+La prueba de n8n levanta un servidor temporal y verifica catálogo, búsqueda, filtros, teclado y modal, persistencia, validación y ramas del laboratorio, la misión, su descarga, los 30 desafíos y su corrección por nivel, borrado con confirmación, almacenamiento bloqueado o corrupto, los nueve casos de negocio y sus descargas, los escenarios de creación/reutilización y conciliación mensual, contratos pequeños de subworkflows, estimación de payload/tiempo, unicidad de IDs SVG y las cuatro vistas a 320, 375, 768 y 1440 píxeles.
 
 ## Contenido
 
