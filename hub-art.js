@@ -1,7 +1,5 @@
 const $ = id => document.getElementById(id);
 const paths = {
-  sheet:'M3 4h18v16H3zM3 10h18M3 15h18M10 10v10',
-  mail:'M2 5h20v14H2zM2 6l10 7L22 6',
   book:'M12 6Q7 2 2 5V20Q7 17 12 21Q17 17 22 20V5Q17 2 12 6V21',
   routes:'M5 7a2 2 0 1 0 0-4 2 2 0 1 0 0 4M5 7v10m0 4a2 2 0 1 0 0-4 2 2 0 1 0 0 4M5 16c0-6 13 0 13-9m0 0a2 2 0 1 0 0-4 2 2 0 1 0 0 4',
   terminal:'m4 5 7 7-7 7m9 0h8',external:'M6 18 18 6M7 6h11v11',list:'M4 6h16M4 12h16M4 18h16',
