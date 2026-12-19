@@ -1,0 +1,27 @@
+.dbbar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:12px;border-top:1px solid var(--line);font-size:12px;color:var(--soft)}
+.dbbar button{color:var(--mint);font-size:13px;white-space:nowrap}
+.dbbar span{text-align:right}
+#output{white-space:normal}
+#message{overflow-wrap:anywhere}
+.result{max-height:320px}
+.grid-scroll{max-height:214px;overflow:auto;border:1px solid #323642;border-radius:7px}
+table{width:100%;border-collapse:collapse;font:13px/1.6 var(--mono);white-space:nowrap}
+th,td{padding:6px 12px;text-align:left}
+td{border-top:1px solid var(--line)}
+th{color:var(--mint);background:#222832;position:sticky;top:0}
+td.numeric{text-align:right}
+td.missing,.resource-note{color:var(--soft);font-size:12px}
+.resource-note{display:block;margin-top:5px}
+dialog:has(.schema){width:min(860px,94vw)}
+.schema summary{padding:12px 0;font-weight:600;color:var(--mint)}
+.schema summary:before{content:"+ ";font-family:var(--mono)}
+.schema[open] summary:before{content:"− "}
+.schema{border-bottom:1px solid var(--line);padding-bottom:4px}
+#schema-download{font-size:14px;margin-top:14px}
+@media(max-width:400px){
+ .toolbar{padding-inline:6px}
+ .filename{font-size:12px;gap:2px}
+ .filename svg{display:none}
+ #run{font-size:12px;gap:4px}
+ .status{padding-inline:7px;font-size:11px}
+}

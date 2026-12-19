@@ -1,6 +1,20 @@
 # AutomationHub
 
-[Abrí AutomationHub](https://nicopereyraant.github.io/AutomationHub/) para elegir entre [Python](./python-lab.html) y [n8n](./n8n-lab.html), continuar el recorrido o buscar un nodo en la [cheatsheet](./n8n-cheatsheet.html). Cada curso conserva su propio progreso local en el navegador. Para desarrollo local usá `python -m http.server 4173` y visitá <http://localhost:4173/>.
+[Abrí AutomationHub](https://nicopereyraant.github.io/AutomationHub/) para elegir entre [Python](./python-lab.html), [n8n](./n8n-lab.html) y [SQL](./sql-lab.html), continuar el recorrido o buscar un nodo en la [cheatsheet](./n8n-cheatsheet.html). Cada curso conserva su propio progreso local en el navegador. Para desarrollo local usá `python -m http.server 4173` y visitá <http://localhost:4173/>.
+
+## SQL Lab
+
+[Entrá al curso de SQL](https://nicopereyraant.github.io/AutomationHub/sql-lab.html). Cada nivel incluye cuatro módulos de cuatro ejercicios y un repaso por módulo. Podés pasar de un nivel a otro desde **Niveles**. Los borradores y el avance se guardan en `automationhub.sql.v1` en el navegador.
+
+| Nivel | Módulos | Caso de negocio |
+| --- | --- | --- |
+| Inicial | Primeras consultas, filtros de negocio, columnas calculadas y resúmenes de ventas | Informe comercial por canal |
+| Intermedio | Relaciones entre tablas, fechas y períodos, subconsultas y conjuntos, modificación de datos | Campaña de reactivación y ajustes de inventario |
+| Avanzado | Consultas por etapas, funciones de ventana, indicadores de negocio y proyecto de cierre | Reposición, líderes de ventas e informe mensual para dirección |
+
+Cada ejercicio tiene una explicación, ejemplo ejecutable, consigna, pista, solución y enlace en español. Los videos incluyen capítulos de [MoureDev](https://github.com/mouredev/hello-sql) y material sobre [fechas](https://www.youtube.com/watch?v=K5WLDlpHA-Y), [subconsultas](https://www.youtube.com/watch?v=H7EAoryo10I), [CTE](https://www.youtube.com/watch?v=elynYYqyU2Q) y [ventanas](https://www.youtube.com/watch?v=ogrXs3C-iuY). Los ejemplos del editor usan la sintaxis de SQLite. Consultá las referencias de [SELECT](https://www.sqlite.org/lang_select.html), [WITH](https://www.sqlite.org/lang_with.html) y [funciones de ventana](https://www.sqlite.org/windowfunctions.html).
+
+**Ver tablas** muestra la tienda ficticia y permite descargar su esquema y datos. En **Playground** podés escribir varias sentencias y descargar la consulta. Usá Ctrl + Enter para ejecutar. En cada ejecución el navegador crea una copia temporal de la tienda con [sql.js](https://github.com/sql-js/sql.js) 1.13.0, que descarga desde jsDelivr al iniciar el motor. El límite es de seis segundos y 200 filas por resultado. La corrección compara los resultados con una solución de referencia en dos conjuntos de datos. Respeta los duplicados y solo exige el orden de las filas cuando la consigna lo pide. Para las escrituras comprueba el estado final de las tablas. Es una ayuda de práctica y no califica el rendimiento de una consulta.
 
 ## Curso de n8n
 
@@ -56,7 +70,7 @@ Desde el [curso](./n8n-lab.html) se accede al [laboratorio](./n8n-practica.html#
 
 ## Abrir la página
 
-La navegación de las cinco páginas se comparte en `navigation.js` y `navigation.css`. Conservá los archivos y las subcarpetas juntos. Podés servir la raíz sin compilación.
+La navegación de las seis páginas se comparte en `navigation.js` y `navigation.css`. Conservá los archivos y las subcarpetas juntos. Podés servir la raíz sin compilación.
 
 ```sh
 python3 -m http.server 4173
@@ -85,6 +99,8 @@ npm test
 Si ya tenés Chromium instalado, podés usar `CHROMIUM_PATH=/ruta/a/chromium npm test`.
 
 La prueba del hub verifica las 24 prácticas, los ocho repasos y el contenido de las plantillas, además del cambio de curso, la persistencia, la búsqueda, los enlaces a nodos y casos y cinco anchos de pantalla. La importación en una instancia externa queda fuera de las pruebas.
+
+La prueba de SQL ejecuta los 48 ejemplos, consultas iniciales y soluciones. Comprueba los 12 repasos, el aislamiento de la tienda, los datos alternativos, los borradores y cinco anchos de pantalla. Usa la copia local de sql.js salvo que se indique `TEST_CDN=1`.
 
 La prueba de Python usa la distribución local de Pyodide para ejecutar los 51 ejemplos, programas iniciales y soluciones en Chromium. También comprueba el repaso de los módulos, los borradores, la navegación, la cancelación y cinco anchos de pantalla. Con `TEST_CDN=1` usa la descarga real desde jsDelivr.
 

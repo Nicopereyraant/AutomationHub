@@ -72,3 +72,5 @@
 @media(max-width:510px){
   .n8n-tools svg {display:none}
 }
+
+@media(max-width:380px){.hub-links svg{display:none}}

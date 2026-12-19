@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SQL Lab · AutomationHub</title>
+  <link rel="stylesheet" href="python/lab.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="sql/lab.css">
+</head>
+<body>
+<header class="hub-header" data-active="sql"></header>
+<script src="navigation.js"></script>
+<div class="shell">
+  <aside>
+    <div class="subject"><svg width="37" height="37" viewBox="0 0 36 36" aria-hidden="true" fill="#72d7bc"><ellipse cx="18" cy="6.8" rx="14" ry="5.3"/><path d="M4 10.7c5 5 23 5 28 0V18c0 7-28 7-28 0Z" opacity=".9"/><path d="M4 22c5 5 23 5 28 0v7c0 7-28 7-28 0Z" opacity=".73"/></svg><strong>SQL Lab</strong><button id="toggle" aria-expanded="false" aria-controls="outline"><i data-i="list"></i>Temario</button></div>
+    <div id="progress"></div>
+    <div id="outline"></div>
+  </aside>
+  <main>
+    <nav class="course-links" aria-label="Herramientas del curso">
+    <button id="learn" class="selected"><i data-i="book"></i>Curso</button>
+    <button id="routes"><i data-i="routes"></i>Niveles</button>
+    <button id="play"><i data-i="terminal"></i>Playground</button>
+  </nav>
+    <section id="hero">
+      <div id="heading"></div>
+    </section>
+    <div id="workspace">
+      <article id="notes"></article>
+      <section class="ide" aria-label="Editor de SQL">
+        <div class="toolbar">
+          <span class="filename"><i data-i="code"></i> consulta.sql</span>
+          <button id="reset" title="Restaurar código inicial" aria-label="Restaurar código inicial"><i data-i="reset"></i></button>
+          <button id="expand" title="Ampliar editor" aria-label="Ampliar editor"><i data-i="expand"></i></button>
+          <button id="run" class="primary" title="Ctrl + Enter"><i data-i="run"></i>Ejecutar</button>
+        </div>
+        <div class="codebox">
+          <pre id="numbers" aria-hidden="true"></pre>
+          <pre id="colors" aria-hidden="true"></pre>
+          <textarea id="code" aria-label="Código SQL" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" wrap="off" maxlength="30000"></textarea>
+        </div>
+        <div class="dbbar"><button id="schema"><i data-i="box"></i>Ver tablas</button><span>Base nueva en cada ejecución</span></div>
+        <div class="consolebar"><i data-i="terminal"></i>Resultado <span id="engine"></span><button id="clear" title="Limpiar resultado" aria-label="Limpiar resultado"><i data-i="trash"></i></button></div>
+        <div class="result" aria-live="polite"><div id="output"></div><div id="message"></div></div>
+        <div class="status"><span id="storage"></span><span id="pos"></span></div>
+      </section>
+    </div>
+    <footer><button id="prev"><i data-i="left"></i>Anterior</button><span id="counter"></span><button id="next">Siguiente<i data-i="right"></i></button></footer>
+  </main>
+</div>
+<dialog id="dialog" aria-labelledby="modalTitle"><form method="dialog"><button aria-label="Cerrar"><i data-i="x"></i></button></form><div id="modal"></div></dialog>
+<script src="hub-art.js"></script>
+<script src="sql/data.js"></script>
+<script src="sql/course.js"></script>
+<script src="sql/runtime.js"></script>
+<script src="sql/lab.js"></script>
+</body>
+</html>
